@@ -1,0 +1,178 @@
+:global(body):has(.page) {
+  row-gap: 25px;
+  background: var(--dark-gradient);
+}
+
+:global(main):has(> .page) {
+  width: 100%;
+  max-width: none;
+}
+
+.page {
+  display: grid;
+  gap: 52px;
+  color: var(--dark-text);
+  font-family: "SUIT Web", var(--font-home);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 409fr) minmax(0, 39fr) minmax(0, 872fr);
+  width: min(calc(100% - clamp(40px, 8.33334vw, 120px)), 1320px);
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.heroPhoto,
+.heroPanel { grid-row: 1; align-self: start; }
+
+.heroPhoto {
+  position: relative;
+  grid-column: 2 / 4;
+  margin-inline-end: 1px;
+  aspect-ratio: 910 / 471;
+  background: #192237;
+}
+
+.heroPhoto img, .portrait img { object-fit: cover; }
+
+.heroPanel {
+  z-index: 1;
+  grid-column: 1 / 3;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 18px;
+  aspect-ratio: 448 / 455;
+  min-height: 340px;
+  margin-top: clamp(36px, 4.73vw, 68px);
+  padding: 32px 24px 32px clamp(30px, 7.23vw, 104px);
+  background:
+    radial-gradient(ellipse at 0% 100%, #087df0f0 0%, #176bd78c 45%, #191c2900 85%),
+    linear-gradient(135deg, #50567f, #191c29 57%, #171d55);
+}
+
+.heroPanel h1 {
+  color: #fff;
+  font-size: clamp(26px, 3.2vw, 41px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+
+.heroTitle { font-weight: 900; }
+
+.heroPanel > p {
+  max-width: 270px;
+  color: #e4e8f5;
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.registration {
+  display: inline-grid;
+  place-items: center;
+  min-width: 113px;
+  min-height: 39px;
+  padding: 8px 14px;
+  margin-top: 12px;
+  border-radius: 24px;
+  background: #e7ebff;
+  color: #1765e8;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 180ms, color 180ms;
+}
+
+.registration:hover { background: #fff; color: #1247a2; }
+.registration:focus-visible { outline-color: #e7ebff; }
+
+.content {
+  display: grid;
+  gap: 44px;
+  width: min(calc(100% - 2 * var(--gutter)), 1088px);
+  margin-inline: auto;
+  padding-bottom: 36px;
+}
+
+.speakers, .speakerList { display: grid; gap: 32px; min-width: 0; }
+.speakerHeading { display: grid; gap: 8px; }
+.speakerHeading > p:first-child { color: var(--dark-accent); font-size: 12px; font-weight: 700; }
+.speakerHeading h2 { font-size: 34px; line-height: 1.2; }
+.speakerList { list-style: none; padding: 0; margin: 0; }
+
+.speakerCard {
+  --speaker-offset: 12px;
+  position: relative;
+  isolation: isolate;
+  padding: 0 var(--speaker-offset) var(--speaker-offset) 0;
+}
+
+.speakerCard::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--speaker-offset) 0 0 var(--speaker-offset);
+  background: #202a43;
+  content: "";
+}
+
+.speakerFront {
+  display: grid;
+  grid-template-columns: minmax(0, 268px) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  min-height: 268px;
+  padding: 20px;
+  background: #303b58;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 268 / 228;
+  background: #151d30;
+}
+
+.portraitPlaceholder { display: grid; justify-items: center; gap: 10px; color: var(--dark-muted); font-size: 12px; }
+.speakerInfo { display: grid; gap: 12px; min-width: 0; }
+.speakerSession { color: #c6cddf; font-size: 12px; }
+.speakerInfo h3 { color: #f8fafc; font-size: 30px; line-height: 1.2; font-weight: 700; }
+.affiliation { color: #ffc247; font-size: 16px; }
+
+.topic {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid #495570;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.topicTitle { font-size: 19px; }
+.topicDescription { color: var(--dark-muted); font-size: 14px; font-weight: 400; }
+
+@media (max-width: 1199px) {
+  .heroPanel { padding-inline-start: clamp(24px, 5vw, 60px); }
+  .speakerFront { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); gap: 24px; }
+}
+
+@media (max-width: 767px) {
+  .page { gap: 34px; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .heroPhoto, .heroPanel { grid-column: 1; grid-row: auto; }
+  .heroPhoto { margin: 0; aspect-ratio: 16 / 9; }
+  .heroPanel { margin-top: -12px; padding: 28px 24px; min-height: 0; aspect-ratio: auto; gap: 14px; }
+  .registration { min-height: 44px; }
+  .speakerCard { --speaker-offset: 8px; }
+  .speakerFront { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; min-height: 0; }
+  .speakerHeading h2 { font-size: 28px; }
+}

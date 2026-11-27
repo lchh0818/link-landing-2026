@@ -1,0 +1,181 @@
+.headerBar {
+  background-color: #12111c;
+  border-bottom: 1px solid #343145;
+  color: var(--dark-text);
+  font-family: "SUIT Web", var(--font);
+}
+
+.headerBar .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  max-width: var(--header-content-max);
+  min-height: calc(var(--header-height) - 1px);
+}
+
+.menuToggle { display: none; }
+
+.nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-44);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: var(--text-card-body);
+  font-weight: 500;
+}
+
+.nav a {
+  position: relative;
+  display: block;
+  padding-block: 6px;
+  transition: color 250ms ease;
+}
+
+.nav a:is(:hover, :focus-visible, [aria-current]) { color: #b9a9ff; }
+
+.nav a::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #a78bfa;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.nav a:not([aria-current]):is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
+.navMarker {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.navMarker span {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--underline-width, 0px);
+  height: 2px;
+  opacity: 0;
+  background: #a78bfa;
+  transform: translate(var(--underline-x, 0px), calc(var(--underline-y, 0px) - 2px));
+  transition: transform 250ms ease, width 250ms ease, opacity 250ms ease;
+}
+
+.navMarker span[data-active="true"] { opacity: 1; }
+
+.footer {
+  background: #fff;
+  color: #354561;
+  font-family: "SUIT Web", var(--font);
+}
+
+.footer .footerInner {
+  min-height: 153px;
+  max-width: 1088px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-24) min(7.65vw, 93.5px);
+}
+
+.footerInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  max-width: 100%;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.socialLinks { display: flex; gap: 12px; }
+.socialLinks a { display: grid; place-items: center; }
+.socialLinks span {
+  width: 25.5px;
+  aspect-ratio: 1;
+  background: #182747;
+  mask: var(--social-icon) center / contain no-repeat;
+}
+
+.emailIcon { --social-icon: url('/assets/email.svg'); }
+.instagramIcon { --social-icon: url('/assets/instagram.svg'); }
+.socialLinks a:hover { opacity: 0.65; }
+.developerLink { font-weight: 700; }
+.footerInfo a:hover { text-decoration: underline; }
+
+@media (max-width: 1199px) {
+  .nav { column-gap: var(--space-24); }
+  .footer .footerInner { padding-inline: var(--space-24); }
+}
+
+@media (max-width: 767px) {
+  .headerBar { position: relative; z-index: 21; }
+  .headerBar .header > a { display: inline-flex; min-width: 44px; min-height: 44px; }
+  .menuToggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    color: var(--dark-text);
+    border: 1px solid #343145;
+    border-radius: 6px;
+  }
+
+  .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100svh - var(--header-height));
+    overflow-y: auto;
+    display: grid;
+    gap: 2px;
+    padding: 8px var(--gutter) 12px;
+    border-bottom: 1px solid #343145;
+    background: #12111c;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 200ms, transform 200ms, visibility 0s linear 200ms;
+  }
+
+  .nav[data-open='true'] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav[data-open='false'] { pointer-events: none; }
+  .nav[data-open='false'] a { visibility: hidden; }
+  .nav a { display: flex; align-items: center; min-height: 44px; padding-inline: 8px; }
+  .nav a::after { inset-inline: 8px; }
+  .nav a[aria-current]::after { transform: scaleX(1); }
+  .navMarker { display: none; }
+  .footer .footerInner {
+    min-height: auto;
+    flex-direction: column;
+    padding-inline: 0;
+  }
+
+  .footerInfo { align-items: center; text-align: center; line-height: 1.5; }
+
+  .socialLinks a,
+  .footerInner > a,
+  .developerLink {
+    min-width: var(--control-height);
+    min-height: var(--control-height);
+  }
+
+  .developerLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+  }
+}

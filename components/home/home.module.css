@@ -1,0 +1,13 @@
+.aboutCopy {
+  max-width: 816px;
+  display: grid;
+  gap: var(--space-18);
+  font-size: var(--text-intro);
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+@media (max-width: 767px) {
+  .aboutCopy { font-size: var(--text-control); }
+}

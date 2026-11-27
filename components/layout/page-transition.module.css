@@ -1,0 +1,25 @@
+.wipeViewport {
+  position: fixed;
+  z-index: 20;
+  inset: var(--wipe-top, 0) 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wipe {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: linear-gradient(105deg, #191726 0%, #211d33 54%, #5941c5 100%);
+}
+
+.wipe[data-phase='covering'],
+.wipe[data-phase='waiting'],
+.wipe[data-phase='revealing'] {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wipeViewport, .wipe { display: none; }
+}

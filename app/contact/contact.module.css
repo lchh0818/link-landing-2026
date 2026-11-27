@@ -1,0 +1,57 @@
+:global(body):has(.community) { background: var(--dark-gradient) #191726; }
+
+:global(main):has(.community) {
+  --muted: var(--dark-muted);
+  color: var(--dark-text);
+}
+
+:global(main):has(.community) :global(.eyebrow) { color: var(--dark-accent); }
+
+
+.community {
+  display: grid;
+  gap: var(--section-gap);
+  padding-block: clamp(28px, 4vw, 56px);
+  color: var(--dark-text);
+  font-family: "SUIT Web", var(--font-home);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.channels {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding-block: 10px;
+}
+
+.channelIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--dark-accent);
+  transition: color 180ms ease;
+}
+
+span.channelIcon {
+  background: currentColor;
+  mask: var(--channel-icon) center / contain no-repeat;
+}
+
+.channelIcon[data-icon='mail'] { --channel-icon: url('/assets/email.svg'); }
+.channelIcon[data-icon='instagram'] { --channel-icon: url('/assets/instagram.svg'); }
+.channel:hover .channelIcon, .channel:focus-within .channelIcon { color: var(--dark-text); }
+
+.channelText { display: grid; gap: 5px; min-width: 0; justify-items: start; }
+.channelText h3 { font-size: 17px; font-weight: 700; color: var(--dark-text); }
+.channelText :is(p, a) { color: var(--dark-muted); font-size: 15px; overflow-wrap: anywhere; }
+.channelText a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; transition: color 180ms ease; }
+.channelText a:hover, .channelText a:focus-visible { color: var(--dark-text); text-decoration: underline; }

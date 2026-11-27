@@ -1,0 +1,39 @@
+.logo,
+.footerLogo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10);
+  flex-shrink: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.footerLogo {
+  gap: 8.5px;
+  font-size: 30.6px;
+  color: #182747;
+}
+
+.footerLogo img { background: transparent; }
+
+.logo img,
+.footerLogo img {
+  width: 34px;
+  height: auto;
+}
+
+.logo3D {
+  width: 100%;
+  height: auto;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 767px) {
+  .logo, .footerLogo { font-size: 27px; }
+  .logo img, .footerLogo img { width: 30px; }
+}

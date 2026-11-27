@@ -1,0 +1,275 @@
+.eventProgram,
+.block {
+  font-family: "SUIT Web", SUIT, var(--font-fallback);
+}
+
+.block {
+  --program-rule: #5941f533;
+  display: grid;
+  min-width: 0;
+  gap: var(--space-18);
+}
+
+.heading {
+  font-size: var(--text-subheading);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.overview {
+  width: 100%;
+  border-collapse: collapse;
+  border-block-start: 2px solid var(--purple-active);
+  font-size: var(--text-control);
+  line-height: 1.5;
+}
+
+.overview th,
+.overview td {
+  padding: var(--space-18) var(--space-24);
+  border-block-end: 1px solid var(--program-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.overview th {
+  width: clamp(112px, 22%, 220px);
+  color: var(--purple-active);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.overview td { font-weight: 650; overflow-wrap: anywhere; word-break: keep-all; }
+.pending { color: var(--muted); font-weight: 400; }
+
+.schedule {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 2px solid var(--purple-active);
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: minmax(130px, 22%) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-18);
+  padding: var(--space-18) var(--space-24);
+  border-block-end: 1px solid var(--program-rule);
+}
+
+.time {
+  color: var(--purple-active);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.session {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.session h3,
+.session h4 { margin: 0; font-size: var(--text-body); }
+.session p,
+.speakers { color: var(--muted); line-height: 1.55; }
+.speakers { margin: 0; padding-inline-start: var(--space-24); }
+
+.schedulePending {
+  padding: var(--space-18) var(--space-24);
+  border-block-start: 2px solid var(--purple-active);
+  border-block-end: 1px solid var(--program-rule);
+  color: var(--muted);
+  font-size: var(--text-control);
+}
+
+@media (max-width: 767px) {
+  .overview { font-size: var(--text-small); }
+  .overview th { width: 92px; }
+  .overview th,
+  .overview td,
+  .slot,
+  .schedulePending { padding: var(--space-14) var(--space-12); }
+  .slot { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .session h3,
+  .session h4 { font-size: var(--text-control); }
+}
+
+.eventDetails {
+  display: grid;
+  gap: var(--space-44);
+  width: 100%;
+  max-width: var(--container-max);
+}
+
+.eventDetails .block { gap: 4px; }
+.eventDetails .heading { font-size: var(--text-subheading); font-weight: 700; }
+
+.eventDetails .overview,
+.eventDetails .schedule { border-block-start: 1px solid var(--program-rule); }
+
+.eventDetails .overview th,
+.eventDetails .overview td { padding: var(--space-12) 0; }
+
+.eventDetails .overview th {
+  box-sizing: content-box;
+  width: 153px;
+  padding-inline-end: var(--space-32);
+  color: var(--navy);
+}
+
+.eventDetails .overview td { font-weight: 400; }
+.eventDetails .slot {
+  grid-template-columns: 187px minmax(0, 1fr);
+  gap: var(--space-32);
+  padding: var(--space-14) 0;
+}
+
+.eventDetails .time { font-size: var(--text-body); }
+.eventDetails .session h3,
+.eventDetails .session h4 { font-size: var(--text-intro); font-weight: 700; }
+.eventDetails .session p { font-size: 16px; font-weight: 400; }
+
+.sponsors,
+.sponsorGroup { display: grid; gap: var(--space-24); min-width: 0; }
+.sponsorGroup h2,
+.sponsorGroup h3 { font-size: var(--text-subheading); line-height: 1.2; font-weight: 700; }
+
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logoTile {
+  --logo-tile-height: 92px;
+  --logo-padding: 17px;
+  --logo-area-height: calc(var(--logo-tile-height) - 2 * var(--logo-padding));
+  container-type: inline-size;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  height: var(--logo-tile-height);
+  padding: var(--logo-padding);
+  background-color: transparent;
+}
+
+.clubTile {
+  --logo-tile-height: 112px;
+  --logo-padding: 11px;
+  --logo-size-factor: 1;
+  position: relative;
+}
+
+.logoLink {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+  transition: opacity 180ms ease;
+}
+
+.logoLink:hover, .clubInstagram:hover { opacity: .8; }
+
+.clubInstagram {
+  position: absolute;
+  inset: auto 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition: opacity 180ms ease;
+}
+
+.clubInstagram img { filter: invert(1); }
+
+.logoImage {
+  --scale: max(0.01, var(--logo-scale));
+  --fit-scale: max(1, var(--scale));
+  --max-width: min(calc(var(--logo-width-limit, 118cqi) * var(--logo-size-factor, 0.85)), calc(100cqi / var(--fit-scale)));
+  --height: clamp(0px, calc(var(--logo-height) * var(--logo-size-factor, 0.85)), calc(var(--logo-area-height) / var(--fit-scale)));
+  /* Limit offsets to the space left around the scaled image. */
+  --room-x: calc(var(--logo-padding) + max(0px, (100cqi - var(--max-width) * var(--scale)) / 2));
+  --room-y: max(0px, calc((var(--logo-area-height) - var(--height) * var(--scale)) / 2));
+  width: auto;
+  height: auto;
+  max-width: var(--max-width);
+  max-height: var(--height);
+  object-fit: contain;
+  object-position: center;
+  transform:
+    translate(
+      clamp(calc(-1 * var(--room-x)), var(--logo-offset-x), var(--room-x)),
+      clamp(calc(-1 * var(--room-y)), var(--logo-offset-y), var(--room-y))
+    )
+    scale(var(--scale));
+}
+
+
+:global(.main-event-page) .eventDetails {
+  width: 100%;
+  gap: 40px;
+  max-width: 1088px;
+}
+
+:global(.main-event-page) .time { color: var(--dark-accent); }
+:global(.main-event-page) .overview th { color: var(--dark-text); }
+:global(.main-event-page) .overview td,
+:global(.main-event-page) .session p,
+:global(.main-event-page) .pending { color: var(--dark-muted); }
+:global(.main-event-page) .block { --program-rule: #cbd2e04d; }
+:global(.main-event-page) .logoGrid { gap: 20px; }
+
+.communityBlock {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--header-content-max);
+  margin-inline: auto;
+  color: var(--dark-text);
+  font-family: "SUIT Web", var(--font-home);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.communityHeading { display: grid; gap: 8px; }
+.communityHeading h2 { font-size: clamp(27px, 4vw, 32px); line-height: 1.2; }
+.communityHeading p { color: var(--dark-muted); font-size: 16px; line-height: 1.55; }
+.communityHeading .communityEyebrow { color: var(--dark-accent); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+.communityHeading .schools, .communityHeading .sponsorDescription { font-size: 14px; }
+
+.logoPanel {
+  max-width: var(--header-content-max);
+  padding: 24px;
+  background: transparent;
+}
+
+.sponsors.logoPanel { gap: 17px; }
+.logoGrid.logoPanel, .logoPanel .logoGrid { gap: 20px; }
+.logoPanel .sponsorGroup h2,
+.logoPanel .sponsorGroup h3 { color: #f8fafc; font-size: 22px; }
+
+@media (max-width: 767px) {
+  .logoPanel { padding: 16px; }
+}
+
+.mobileDescription { display: none; }
+
+@media (max-width: 1199px) {
+  .logoGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .eventDetails .overview th { width: 84px; padding-inline-end: 16px; }
+  .eventDetails .overview { font-size: var(--text-body); }
+  .eventDetails .slot { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .logoGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logoImage { --scale: clamp(0.01, var(--logo-scale), 1.25); }
+  .desktopDescription { display: none; }
+  .mobileDescription { display: block; }
+}

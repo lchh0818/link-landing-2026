@@ -1,0 +1,174 @@
+:global(body):has(.aboutPage) {
+  background: var(--dark-gradient);
+}
+
+.aboutPage {
+  display: grid;
+  gap: 44px;
+  width: 100%;
+  max-width: var(--header-content-max);
+  margin-inline: auto;
+  color: var(--dark-text);
+  font-family: "SUIT Web", var(--font-home);
+}
+
+.intro {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.intro .eyebrow { font-size: 13px; }
+
+.intro h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.introCopy {
+  display: grid;
+  gap: 14px;
+  max-width: 900px;
+  margin-top: 6px;
+  color: var(--dark-muted);
+  font-size: 16px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.direction {
+  display: grid;
+  gap: 44px;
+}
+
+.directionHeading {
+  display: grid;
+  gap: 8px;
+}
+
+.directionHeading h2 {
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.action a {
+  border-radius: 6px;
+  background: var(--dark-text);
+  color: #090c14;
+}
+
+.action a:hover { background: var(--dark-accent); }
+.action img { filter: brightness(0); }
+
+.eyebrow {
+  color: var(--dark-accent);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+
+.section {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-items: start;
+  min-width: 0;
+  min-height: 380px;
+  padding: 28px 22px;
+  background: var(--value-bg);
+  color: var(--value-title);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.section:nth-child(1) {
+  --value-bg: #e8e5ff;
+  --value-title: #221a48;
+  --value-accent: #5341c9;
+  --value-body: #403a56;
+}
+
+.section:nth-child(2) {
+  --value-bg: #6748eb;
+  --value-title: #fff;
+  --value-accent: #e4dbff;
+  --value-body: #f5f2ff;
+}
+
+.section:nth-child(3) {
+  --value-bg: #dce7ff;
+  --value-title: #182747;
+  --value-accent: #365ac5;
+  --value-body: #354561;
+}
+
+.section:nth-child(4) {
+  --value-bg: #24206d;
+  --value-title: #fff;
+  --value-accent: #c6c9ff;
+  --value-body: #e5e5ff;
+}
+
+.number {
+  min-block-size: 65px;
+  color: var(--value-accent);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.valueEyebrow {
+  min-block-size: 27px;
+  color: var(--value-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.title {
+  min-block-size: 88px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.body {
+  min-block-size: 144px;
+  color: var(--value-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+@media (max-width: 1199px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { min-height: 320px; }
+  .body { min-block-size: 84px; }
+}
+
+@media (max-width: 767px) {
+  .aboutPage, .direction { gap: 32px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .section {
+    grid-row: auto;
+    grid-template-rows: auto;
+    gap: 12px;
+    min-height: 0;
+  }
+  .number, .valueEyebrow, .title, .body { min-block-size: 0; }
+}

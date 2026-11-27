@@ -1,0 +1,174 @@
+@font-face {
+  font-family: "SUIT Web";
+  src: url("/fonts/SUIT-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --navy: #161629;
+  --purple: #5838f5;
+  --purple-active: #5941f5;
+  --muted: #62647d;
+  --white: #fff;
+  --gradient-start: #f7f5ff;
+  --gradient-middle: #e3e0fc;
+  --gradient-end: #bad1fa;
+  --gradient-angle: 119.618deg;
+  --card-background: linear-gradient(156.801deg, var(--gradient-start) 0%, var(--gradient-middle) 39.286%, var(--gradient-end) 71.429%);
+  --container-max: 1120px;
+  --gutter: 68px;
+  --section-gap: 60px;
+  --hero-column-gap: 42px;
+  --hero-copy-gap: 22px;
+  --radius-card: 17px;
+  --radius-pill: 100px;
+  --space-10: 8px;
+  --space-12: 10px;
+  --space-14: 12px;
+  --space-18: 15px;
+  --space-24: 20px;
+  --space-32: 28px;
+  --space-40: 34px;
+  --space-44: 38px;
+  --text-label: 12px;
+  --text-small: 14px;
+  --text-card-body: 15px;
+  --text-control: 16px;
+  --text-body: 16px;
+  --text-intro: 18px;
+  --text-subheading: 26px;
+  --text-heading: 36px;
+  --text-hero: 60px;
+  --header-height: 76px;
+  --header-content-max: 1088px;
+  --dark-text: #f8fafc;
+  --dark-muted: #cbd2e0;
+  --dark-accent: #b9a9ff;
+  --dark-gradient: radial-gradient(ellipse at 82% 22%, #7c5cff47, transparent 52%), radial-gradient(ellipse at 22% 70%, #5b8cff31, transparent 55%), linear-gradient(120deg, #211d33, #191726 55%, #1a223a);
+  --control-height: 44px;
+  --hero-visual-width: 493px;
+  --hero-height: 425px;
+  --carousel-width: 816px;
+  --font-fallback: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+  --font: SUIT, var(--font-fallback);
+  --font-home: SUIT, Inter, var(--font-fallback);
+  
+  /* 페이지별 타이틀 크기 */
+  /* Hero title weights: 400 regular, 600 semibold, 700 bold, 800 extra bold. */
+  --hero-title-weight: 900;
+  --hero-title-weight-home: 900;
+  --hero-title-weight-main-event: 900;
+
+  /* Home section titles: change each weight here. */
+  --home-about-title-weight: 800; /* We are Link. */
+  --home-main-event-title-weight: 800; /* Link Demo Day 2026 */
+  --home-archive-title-weight: 800; /* Event archive */
+  --home-contact-title-weight: 800; /* Contact */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  color: var(--navy);
+  background: linear-gradient(var(--gradient-angle), var(--gradient-start) 0%, var(--gradient-middle) 39.286%, var(--gradient-end) 71.429%) var(--gradient-start);
+}
+
+body:has(.events-page) { --gradient-angle: 133.603deg; }
+body:has(.main-event-page) { --gradient-angle: 141.098deg; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; height: auto; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--purple); outline-offset: 5px; }
+
+.container {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.page-content,
+.page-stack,
+.section-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.page-content { flex: 1; }
+.section-group { gap: var(--space-18); scroll-margin-top: var(--space-32); }
+.section-group-spacious { gap: var(--section-gap); }
+.accent, .eyebrow { color: var(--purple); }
+.eyebrow { font-size: var(--text-label); font-weight: 700; }
+.muted { color: var(--muted); font-size: var(--text-control); line-height: 1.65; }
+.detail-photo { border-radius: var(--radius-card); width: 100%; max-height: 460px; object-fit: cover; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: 12px auto auto 12px;
+  transform: translateY(-200%);
+  background: var(--white);
+  padding: 12px;
+}
+
+.skip-link:focus { transform: none; }
+
+@media (max-width: 1199px) {
+  :root {
+    --gutter: 34px;
+    --section-gap: 48px;
+    --hero-column-gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    --section-gap: 40px;
+    --hero-copy-gap: 18px;
+    --hero-column-gap: 16px;
+    --text-subheading: 24px;
+    --text-heading: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Apply the home section title weights defined above. */
+:is(#about-title, #main-event-title, #archive-title:not(.sr-only), #contact-title) {
+  font-family: "SUIT Web", SUIT, var(--font-fallback);
+}
+#about-title { font-weight: var(--home-about-title-weight); }
+#main-event-title { font-weight: var(--home-main-event-title-weight); }
+#archive-title:not(.sr-only) { font-weight: var(--home-archive-title-weight); }
+#contact-title { font-weight: var(--home-contact-title-weight); }
+
+@media (max-width: 767px) {
+  .contact-email { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; overflow-wrap: anywhere; }
+}
