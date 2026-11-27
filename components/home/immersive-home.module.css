@@ -162,15 +162,14 @@
 .skip {
   position: absolute;
   inset: auto max(var(--gutter), calc((100% - 1088px) / 2)) 14px auto;
-  padding-inline: 12px;
-  border: 1px solid #b9a9ff72;
-  border-radius: 6px;
+  padding-inline: 6px;
+  border: 0;
   color: var(--dark-text);
-  background: #211d33;
-  font-size: 13px;
+  background: transparent;
+  font-size: 10px;
 }
 
-.skip:hover { border-color: var(--dark-accent); }
+.skip:hover { text-decoration: underline; }
 
 .landing :is(a, button):focus-visible {
   outline: 2px solid var(--dark-accent);
