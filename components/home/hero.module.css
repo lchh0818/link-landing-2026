@@ -87,6 +87,7 @@
 .introLayer[data-playback="poster"] .heroVideo { opacity: 0; }
 .mediaStack[data-intro-ended="true"] .art[data-video-status="playing"] .heroVideo { transition: none; }
 .mediaStack[data-hero-phase="TRANSITION"][data-crossfade="true"] .introLayer { opacity: 0; }
+.mediaStack[data-hero-phase="FALLBACK"][data-intro-ended="true"] .introLayer { opacity: 0; }
 
 @media (scripting: none) and (prefers-reduced-motion: no-preference) {
   .heroVideo { opacity: 1; }
@@ -112,6 +113,25 @@
 }
 
 .motionPause svg { filter: drop-shadow(0 1px 2px #000); }
+
+@media (min-width: 768px) {
+  .motionPause[data-mobile-only="true"] { display: none; }
+}
+
+@media (max-width: 767px) {
+  .motionPause {
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 45%);
+    transition: opacity 200ms ease;
+  }
+
+  .motionPause svg { width: 18px; height: 18px; filter: none; }
+  .motionPause[data-visible="false"]:not(:focus-visible) { opacity: 0; pointer-events: none; }
+}
 
 .content {
   position: relative;
