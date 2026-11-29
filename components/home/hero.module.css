@@ -106,13 +106,12 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid #ffffff80;
-  border-radius: 4px;
-  background: #181a1c;
+  border: 0;
+  background: transparent;
   color: white;
-  font-family: "SUIT Web", var(--font);
-  font-size: 14px;
 }
+
+.motionPause svg { filter: drop-shadow(0 1px 2px #000); }
 
 .content {
   position: relative;

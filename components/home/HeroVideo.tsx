@@ -100,7 +100,8 @@ function usePlayback(
     function onReady() {
       if (!video) return;
       if (!video.paused && video.currentTime > 0 && !video.ended) onPlaying();
-      else if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) requestPlayback();
+      // A mobile browser may wait for play() before buffering enough to emit canplay.
+      else requestPlayback();
     }
 
     function onError(event: Event) {
@@ -248,7 +249,7 @@ export function HeroVideo() {
           aria-label={pausedByUser ? '배경 모션 일시 정지 해제' : '배경 모션 일시 정지'}
           onClick={() => setPausedByUser(value => !value)}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d={pausedByUser ? 'M8 5v14l11-7z' : 'M8 5h3v14H8zm5 0h3v14h-3z'} />
           </svg>
         </button>

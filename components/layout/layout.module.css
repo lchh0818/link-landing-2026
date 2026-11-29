@@ -69,6 +69,7 @@
 }
 
 .navMarker span[data-active="true"] { opacity: 1; }
+.navMarker span[data-active="false"] { display: none; }
 
 :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .headerBar {
   background: var(--color-background);
