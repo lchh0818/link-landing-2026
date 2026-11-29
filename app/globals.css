@@ -7,6 +7,16 @@
 }
 
 :root {
+  --color-primary: #5941f5;
+  --color-background: #181a1c;
+  --color-surface: #45474a;
+  --color-surface-secondary: #3c3e41;
+  --color-sponsor-card: #E4E5E7;
+  --color-footer-background: #ffffff;
+  --color-footer-text: #354561;
+  --color-highlight: #ffe65a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d6d6d6;
   --navy: #161629;
   --purple: #5838f5;
   --purple-active: #5941f5;

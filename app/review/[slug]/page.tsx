@@ -27,7 +27,7 @@ export default async function ReviewDetail({ params }: ReviewDetailProps) {
   if (!review) notFound();
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.detail}`} data-review-v2>
       <RouteReady path={`/review/${slug}`} motion="review-detail" />
       <header className={styles.intro} data-review-intro>
         <TransitionLink className={styles.back} href="/review">← Back to Review</TransitionLink>
@@ -37,7 +37,7 @@ export default async function ReviewDetail({ params }: ReviewDetailProps) {
         <p className={styles.copy}>{review.description}</p>
       </header>
       <ReviewGallery photos={review.photos} title={review.title} />
-      <TransitionLink className={styles.back} href="/review">Review 목록으로 돌아가기</TransitionLink>
+      <TransitionLink className={`${styles.back} ${styles.returnLink}`} href="/review"><span aria-hidden="true">←</span> Review 목록으로 돌아가기</TransitionLink>
     </div>
   );
 }

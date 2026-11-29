@@ -1,0 +1,127 @@
+.editorial {
+  display: grid;
+  gap: clamp(52px, 8vw, 96px);
+  width: min(calc(100% - 2 * var(--gutter)), 1088px);
+  margin-inline: auto;
+  padding-block: clamp(52px, 8vw, 96px);
+  color: var(--color-text-primary);
+  font-family: "Link Inter", "Link Noto", "SUIT Web", var(--font);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.upcoming {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 3.34vw, 40px);
+}
+
+.poster {
+  display: grid;
+  aspect-ratio: 524 / 294;
+  overflow: hidden;
+  border-radius: 7px;
+}
+
+.posterArt {
+  display: grid;
+  align-items: center;
+  padding-inline: clamp(18px, 3vw, 34px);
+  background:
+    radial-gradient(ellipse 34% 36% at 87% 29%, #5274d952, transparent),
+    radial-gradient(ellipse 37% 33% at 43% 50%, #6747dc75, transparent),
+    var(--color-background);
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.upcoming .copy { gap: 16px; }
+
+.copy h2 {
+  font-family: "Link Noto", "SUIT Web", var(--font);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.upcoming h2 {
+  font-family: inherit;
+  font-size: clamp(26px, 3.3vw, 34px);
+  line-height: 1.2;
+}
+
+.copy > p:not(:global(.sr-only)) {
+  max-width: 760px;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.upcoming .copy > p { max-width: 480px; }
+
+.primary,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.primary {
+  min-height: var(--control-height);
+  padding-inline: 20px;
+  background: var(--color-primary);
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.primary:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--color-primary), black 18%);
+}
+
+.textLink {
+  color: var(--color-primary);
+  font-size: 15px;
+}
+
+.textLink:is(:hover, :focus-visible) {
+  color: color-mix(in srgb, var(--color-primary), var(--color-text-primary) 40%);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.editorial :is(.primary, .textLink):focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.archive {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 340px));
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 1199px) {
+  .archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .upcoming, .archive { grid-template-columns: minmax(0, 1fr); }
+  .textLink { min-height: var(--control-height); }
+}
+
+@media (prefers-contrast: more) {
+  .textLink { color: var(--color-text-primary); text-decoration: underline; }
+}

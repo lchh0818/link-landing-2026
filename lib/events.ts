@@ -135,6 +135,7 @@ const archivedEvents: readonly EventRecord[] = [
         // { name: '오송스튜디오', logo: '/sponsors/osongstudio.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
         { name: '한빛미디어', logo: '/sponsors/hanbit.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
         // { name: 'Candid', logo: '/sponsors/candid.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
+        { name: '익스팬드엑스', logo: '/sponsors/expandx.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
       ],
       venue: [
         { name: '디캠프', logo: '/sponsors/dcamp.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },

@@ -1,36 +1,56 @@
-:global(body):has(.community) { background: var(--dark-gradient) #191726; }
-
-:global(main):has(.community) {
-  --muted: var(--dark-muted);
-  color: var(--dark-text);
+﻿@font-face {
+  font-family: "Contact Inter";
+  src: url("/fonts/home-inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-:global(main):has(.community) :global(.eyebrow) { color: var(--dark-accent); }
+@font-face {
+  font-family: "Contact Noto";
+  src: url("/fonts/home-noto.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
 
+:global(body):has([data-contact-v2]) {
+  --brand-shell-font: "Contact Inter", "Contact Noto";
+  gap: 0;
+  background: var(--color-background);
+}
 
-.community {
+.page {
   display: grid;
-  gap: var(--section-gap);
-  padding-block: clamp(28px, 4vw, 56px);
-  color: var(--dark-text);
-  font-family: "SUIT Web", var(--font-home);
+  width: 100%;
+  max-width: 1088px;
+  margin-inline: auto;
+  gap: clamp(56px, 8vw, 96px);
+  padding-block: clamp(40px, 4.167vw, 80px) clamp(56px, 5vw, 96px);
+  color: var(--color-text-primary);
+  font-family: "Contact Noto", "SUIT Web", var(--font);
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
 
-.channels {
+.hero {
   display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 552.5fr) minmax(0, 493fr);
+  gap: clamp(24px, 3vw, 42.5px);
+  align-items: center;
 }
 
+.heroCopy { display: grid; gap: clamp(14px, 2vw, 22px); }
+.heroCopy h1 { font-size: clamp(32px, 3.5vw, 40px); line-height: 1.25; letter-spacing: -.038em; font-weight: 700; }
+.heroCopy p { font: 400 17px/1.5 "SUIT Web", var(--font); color: var(--color-text-secondary); }
+.heroLogo { width: 100%; max-width: 493px; height: auto; justify-self: end; }
+.inquiries { display: grid; gap: 15px; }
+.inquiries h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.35; letter-spacing: -.025em; }
+
+.channels { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .channel {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
   gap: 16px;
-  align-items: start;
+  align-items: center;
   padding-block: 10px;
 }
 
@@ -38,20 +58,20 @@
   width: 24px;
   height: 24px;
   color: var(--dark-accent);
-  transition: color 180ms ease;
-}
-
-span.channelIcon {
   background: currentColor;
   mask: var(--channel-icon) center / contain no-repeat;
 }
-
 .channelIcon[data-icon='mail'] { --channel-icon: url('/assets/email.svg'); }
 .channelIcon[data-icon='instagram'] { --channel-icon: url('/assets/instagram.svg'); }
-.channel:hover .channelIcon, .channel:focus-within .channelIcon { color: var(--dark-text); }
-
+.channel:hover .channelIcon, .channel:focus-within .channelIcon { color: var(--color-text-primary); }
 .channelText { display: grid; gap: 5px; min-width: 0; justify-items: start; }
-.channelText h3 { font-size: 17px; font-weight: 700; color: var(--dark-text); }
-.channelText :is(p, a) { color: var(--dark-muted); font-size: 15px; overflow-wrap: anywhere; }
-.channelText a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; transition: color 180ms ease; }
-.channelText a:hover, .channelText a:focus-visible { color: var(--dark-text); text-decoration: underline; }
+.channelText h3 { font: 700 17px/1.25 "Contact Inter", var(--font); }
+.channelText :is(p, a) { max-width: 100%; color: var(--color-text-secondary); font-size: 15px; overflow-wrap: anywhere; }
+.channelText a:hover, .channelText a:focus-visible { color: var(--color-text-primary); text-decoration: underline; }
+.channelText a:focus-visible { outline-color: var(--dark-accent); }
+
+@media (max-width: 767px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .heroLogo { width: min(100%, 320px); justify-self: center; }
+  .channelText a { display: inline-flex; align-items: center; min-height: var(--control-height); min-width: var(--control-height); }
+}

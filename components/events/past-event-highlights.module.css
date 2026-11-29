@@ -57,6 +57,14 @@
 .photo img { object-fit: cover; }
 .copy :global(.accent), .highlights :global(.eyebrow) { color: var(--dark-accent); }
 
+:global([data-event-v2]) .highlights { font-family: "Link Event Noto", "SUIT Web", var(--font); }
+:global([data-event-v2]) .photo { border-radius: 0; }
+:global([data-event-v2]) .copy p { color: var(--color-text-secondary); }
+:global([data-event-v2]) .copy :global(.accent),
+:global([data-event-v2]) .highlights :global(.eyebrow) {
+  color: color-mix(in srgb, var(--color-primary), white 48%);
+}
+
 @media (max-width: 767px) {
   .row,
   .row:nth-child(even) {

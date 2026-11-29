@@ -1,0 +1,215 @@
+@font-face {
+  font-family: "Link Roboto";
+  src: url("/fonts/about-roboto.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Link Oswald";
+  src: url("/fonts/about-oswald.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:global(body):has([data-about-v2]) {
+  gap: 0;
+  background: var(--color-background);
+}
+
+:global(main):has(> [data-about-v2]) {
+  width: 100%;
+  max-width: none;
+}
+
+.page {
+  --about-neutral: #2a2a2a;
+  --about-heading-font: "Link Roboto", "Link Noto", "SUIT Web", var(--font);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  font-family: "Link Inter", "Link Noto", "SUIT Web", var(--font);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: clamp(700px, 48vw, 920.61px);
+  padding: 34px var(--gutter) 22px;
+}
+
+.intro h1 {
+  position: relative;
+  color: var(--color-highlight);
+  font: 700 clamp(30px, 3.3vw, 40px)/1.4 var(--about-heading-font);
+}
+
+.intro h1::after {
+  position: absolute;
+  inset: auto 0 0;
+  width: 80px;
+  height: 4px;
+  margin-inline: auto;
+  background: var(--color-text-primary);
+  content: "";
+}
+
+.lead {
+  margin-top: clamp(14px, 1.063vw, 20.4px);
+  font-family: "Link Noto", "SUIT Web", var(--font);
+  font-size: clamp(25px, 3.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.3522;
+  letter-spacing: -.02em;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 8px 16px;
+  background: var(--color-primary);
+  color: var(--color-text-primary);
+  font: 400 16px/1.4 "Link Noto", "SUIT Web", var(--font);
+}
+
+.cta:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--color-primary), black 18%);
+}
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 4px;
+}
+
+.register {
+  width: 182px;
+  min-height: 47px;
+  margin-block: clamp(24px, 1.907vw, 36.61px) 36px;
+}
+
+.prose {
+  min-height: clamp(340px, 23.32vw, 447.69px);
+  padding: clamp(36px, 2.71vw, 52px) var(--gutter) clamp(40px, 3.4vw, 65px);
+  background: var(--about-neutral);
+}
+
+.prose::before {
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin: 0 auto 24px;
+  background: var(--color-text-primary);
+  content: "";
+}
+
+.prose > div {
+  display: grid;
+  gap: clamp(22px, 1.72vw, 33px);
+  max-width: 900px;
+  margin-inline: auto;
+  color: var(--color-text-secondary);
+  font-size: 15.6px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.value {
+  display: grid;
+  grid-template-rows: 62px auto auto;
+  align-content: start;
+  justify-items: center;
+  min-height: clamp(375px, 26.355vw, 506px);
+  padding: clamp(38px, 3.7vw, 71px) clamp(18px, 3.9vw, 75px) 38px;
+  background: var(--color-surface);
+  font-family: "Link Noto", "SUIT Web", var(--font);
+}
+
+.value:nth-child(even) { background: var(--color-primary); }
+.valueIcon { display: grid; align-items: start; }
+.value h2 { margin-top: clamp(18px, 1.98vw, 38px); font-size: 20px; line-height: 1.4; }
+.value p { max-width: 290px; margin-top: clamp(24px, 2.29vw, 44px); font-size: 14px; line-height: 1.45; }
+
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 42.96fr) minmax(0, 57.04fr);
+  min-height: clamp(370px, 31.72vw, 609px);
+}
+
+.demoCopy {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: clamp(52px, 6.875vw, 132px) clamp(20px, 3.6vw, 70px) 48px;
+}
+
+.demoCopy h2 { font-size: clamp(28px, 3vw, 43px); line-height: 1.58; letter-spacing: .05em; }
+.demoCopy p { margin-top: 5px; font-size: clamp(16px, 1.7vw, 23.4px); line-height: 1.67; letter-spacing: .06em; }
+.eventLink { width: 216px; min-height: 55px; margin-top: clamp(24px, 2.45vw, 47px); }
+.demoPhoto { position: relative; min-height: 250px; }
+.demoPhoto img { object-fit: cover; object-position: center 53%; }
+
+.numbers {
+  min-height: clamp(360px, 26.042vw, 500px);
+  padding: clamp(52px, 5vw, 96px) var(--gutter) 54px;
+  background: var(--about-neutral);
+}
+
+.numbers h2,
+.partners h2 {
+  font: 700 clamp(25px, 2.5vw, 30px)/1.2 var(--about-heading-font);
+}
+
+.numbers dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1540px;
+  margin: clamp(30px, 2.45vw, 47px) auto 0;
+}
+
+.numbers dl > div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.numbers dt { margin-top: clamp(20px, 2.6vw, 50px); font-size: 14px; }
+.numbers dd { order: -1; margin: 0; color: var(--color-highlight); font: 700 clamp(44px, 4.4vw, 60px)/.94 "Link Oswald", var(--about-heading-font); }
+.numbers dl > div::after {
+  width: min(48%, 187px);
+  height: 3px;
+  margin-top: 30px;
+  border-radius: 7px;
+  background: #666;
+  content: "";
+}
+
+.partners {
+  min-height: clamp(390px, 27.084vw, 520px);
+  padding: clamp(56px, 3.96vw, 76px) var(--gutter) 56px;
+  text-align: start;
+}
+
+.partners h2 { text-align: center; }
+
+@media (max-width: 1199px) {
+  .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .value { min-height: 325px; }
+}
+
+@media (max-width: 767px) {
+  .intro { min-height: auto; padding-block: 30px; }
+  .values, .demo { grid-template-columns: minmax(0, 1fr); }
+  .value { min-height: 0; padding-block: 38px; }
+  .demoCopy { padding-block: 42px; }
+  .demoPhoto { min-height: 0; aspect-ratio: 16 / 9; }
+  .numbers dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 12px; }
+  .numbers dl > div::after { margin-top: 16px; }
+  .partners { min-height: 0; }
+}

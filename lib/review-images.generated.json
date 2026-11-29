@@ -956,6 +956,30 @@
           "height": 2400,
           "bytes": 357058
         }
+      },
+      {
+        "id": "24-3272de4909c7",
+        "alt": "Link Demo Day 2025 행사 사진 23",
+        "hash": "a5570585a83c07d5",
+        "originalBytes": 5003217,
+        "small": {
+          "src": "/images/review/2025/thumbnail/24-3272de4909c7-a5570585a83c07d5-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 21556
+        },
+        "thumbnail": {
+          "src": "/images/review/2025/thumbnail/24-3272de4909c7-a5570585a83c07d5.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 58438
+        },
+        "image": {
+          "src": "/images/review/2025/lightbox/24-3272de4909c7-a5570585a83c07d5.webp",
+          "width": 1600,
+          "height": 2400,
+          "bytes": 196178
+        }
       }
     ],
     "cover": {

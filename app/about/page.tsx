@@ -1,70 +1,102 @@
-import { stat } from 'node:fs/promises';
-import { join } from 'node:path';
-import { AboutIntroduction, type IntroductionSection } from '@/components/about/AboutIntroduction';
-import { AboutMotion } from '@/components/about/AboutMotion';
+import Image from 'next/image';
 import { GroupPhotoCarousel } from '@/components/about/GroupPhotoCarousel';
 import { groupPhotos } from '@/components/about/group-photos';
+import { SponsorSection } from '@/components/events/SponsorSection';
 import { RouteReady } from '@/components/layout/route-ready';
-import { Button } from '@/components/ui/button';
+import { TransitionLink } from '@/components/layout/transition-link';
+import { eventRepository } from '@/lib/events';
+import { contactCommunityYear } from '@/lib/member-clubs';
 import { DEMO_DAY_REGISTRATION_URL } from '@/lib/site';
-import styles from '@/components/about/about-introduction.module.css';
+import { introductionSections } from './about-v1';
+import styles from '@/components/about/about-v2.module.css';
 
 export const metadata = { title: 'About' };
 
-const introductionSections = [
-  {
-    id: 'who-we-are',
-    eyebrow: 'WHO WE ARE',
-    title: '가능성을 연결하다.',
-    body: 'Link는 창업과 혁신을 꿈꾸는 청소년들이 서로의 가능성을 발견하고 함께 성장하는 청소년 창업 네트워크입니다. 학교와 지역의 경계를 넘어 아이디어와 경험을 나누며 더 넓은 가능성을 만들어갑니다.',
-  },
-  {
-    id: 'mission',
-    eyebrow: 'OUR MISSION',
-    title: '기술과 아이디어로 세상을 변화시키다.',
-    body: '우리는 창업을 사회의 문제를 발견하고 더 나은 해결책을 제시하는 과정으로 바라봅니다. 기술과 창의성을 바탕으로 청소년들이 사회적 가치를 실현할 수 있는 환경을 만들어갑니다.',
-  },
-  {
-    id: 'vision',
-    eyebrow: 'OUR VISION',
-    title: '새로운 창업 생태계를 만들다.',
-    body: 'Link는 일회성 교류를 넘어 지속 가능한 청소년 창업 생태계를 지향합니다. 서로 다른 경험과 전문성을 가진 청소년들이 협력하고 새로운 도전을 이어갈 수 있는 문화를 만들어갑니다.',
-  },
-  {
-    id: 'values',
-    eyebrow: 'OUR VALUES',
-    title: '함께 성장하며 변화를 이끌다.',
-    body: 'Connect. Create. Grow. 서로의 가능성을 연결하고, 아이디어를 가치로 전환하며, 경험과 지식을 나눕니다. 개인의 작은 도전이 사회의 긍정적인 변화로 이어질 수 있다고 믿습니다.',
-  },
-] satisfies readonly IntroductionSection[];
+const [firstPhoto, ...remainingPhotos] = groupPhotos;
+const photos = [
+  { ...firstPhoto, available: true },
+  ...remainingPhotos.map(photo => ({ ...photo, available: true })),
+] as const;
+
+const values = [
+  { icon: 'connection', lines: ['가능성을', '연결하다.'] },
+  { icon: 'mission', lines: ['기술과 아이디어로', '세상을 변화시키다.'] },
+  { icon: 'vision', lines: ['새로운 창업 생태계를', '만들다.'] },
+  { icon: 'growth', lines: ['함께 성장하며', '변화를 이끌다.'] },
+];
+
+const numbers = [
+  { value: 6, label: '참여 학교' },
+  { value: 10, label: '참여 동아리' },
+  { value: 150, label: '2025년 참가 규모(내외)' },
+  { value: 3, label: '행사 기록 연도' },
+];
 
 export default async function AboutPage() {
-  const [first, ...rest] = await Promise.all(groupPhotos.map(async (photo) => ({
-    ...photo,
-    available: await stat(join(process.cwd(), 'public', photo.src.slice(1)))
-      .then((file) => file.isFile() && file.size > 0, () => false),
-  })));
+  const event = await eventRepository.getArchivedEvent(String(contactCommunityYear));
 
   return (
-    <AboutMotion>
+    <div className={styles.page} data-about-v2>
       <RouteReady path="/about" />
-      <header className={styles.intro}>
-        <p className={styles.eyebrow} lang="en" data-about-intro>ABOUT LINK</p>
-        <h1 data-about-intro>가능성을 연결하는 사람들.</h1>
-        <div className={styles.introCopy}>
-          <p data-about-paragraph>Link는 창업과 혁신을 꿈꾸는 청소년들을 연결하고, 지속 가능한 청소년 창업 생태계를 만들어가는 청소년 주도 단체입니다.</p>
-          <p data-about-paragraph>학교와 분야의 경계를 넘어 아이디어와 경험을 공유하며, 개인의 작은 도전이 사회의 긍정적인 변화로 이어질 수 있는 환경을 만들어갑니다.</p>
-        </div>
-      </header>
-      <GroupPhotoCarousel photos={[first, ...rest]} />
-      <section className={styles.direction} aria-labelledby="about-direction-title">
-        <div className={styles.directionHeading} data-about-direction>
-          <p className={styles.eyebrow} lang="en">OUR DIRECTION</p>
-          <h2 id="about-direction-title">Link가 만들어가는 변화</h2>
-        </div>
-        <AboutIntroduction sections={introductionSections} />
+      <section className={styles.intro} aria-labelledby="about-link-title">
+        <h1 id="about-link-title" lang="en">About Link</h1>
+        <p className={styles.lead}>
+          창업과 혁신을 꿈꾸는<br />
+          청소년들을 연결하는<br />
+          Link를 소개합니다
+        </p>
+        <a className={`${styles.cta} ${styles.register}`} href={DEMO_DAY_REGISTRATION_URL} target="_blank" rel="noopener noreferrer">
+          Demo Day 신청하기
+        </a>
+        <GroupPhotoCarousel photos={photos} variant="about-v2" />
       </section>
-      <div className={styles.action}><Button href={DEMO_DAY_REGISTRATION_URL} newTab>Demo Day 신청하기</Button></div>
-    </AboutMotion>
+
+      <section className={styles.prose} aria-label="Link 소개 본문">
+        <div>
+          <p>Link는 창업과 혁신을 꿈꾸는 청소년들을 연결하고, 지속 가능한 청소년 창업 생태계를 만들어가는 청소년 주도 단체입니다.</p>
+          <p>학교와 분야의 경계를 넘어 아이디어와 경험을 공유하며, 개인의 작은 도전이 사회의 긍정적인 변화로 이어질 수 있는 환경을 만들어갑니다.</p>
+          {introductionSections.slice(0, 3).map(({ id, body }) => <p key={id}>{body}</p>)}
+        </div>
+      </section>
+
+      <section className={styles.values} aria-label="Link가 만들어가는 변화">
+        {introductionSections.map(({ id, body }, index) => (
+          <article className={styles.value} key={id} aria-labelledby={id}>
+            <div className={styles.valueIcon}>
+              <img src={`/assets/about/${values[index].icon}.svg`} alt="" />
+            </div>
+            <h2 id={id}>{values[index].lines[0]}<br />{values[index].lines[1]}</h2>
+            <p>{body}</p>
+          </article>
+        ))}
+      </section>
+
+      <section className={styles.demo} aria-labelledby="about-demo-title">
+        <div className={styles.demoCopy}>
+          <h2 id="about-demo-title" lang="en">Link Demo Day</h2>
+          <p>미래의 창업가를 연결하다</p>
+          <TransitionLink className={`${styles.cta} ${styles.eventLink}`} href="/event">행사 자세히 보기</TransitionLink>
+        </div>
+        <div className={styles.demoPhoto}>
+          <Image src="/images/past-events/link.png" alt="Link Demo Day 행사 참가자 단체 사진" fill sizes="(max-width: 767px) 100vw, 57vw" />
+        </div>
+      </section>
+
+      <section className={styles.numbers} aria-labelledby="about-numbers-title">
+        <h2 id="about-numbers-title" lang="en">Link in Numbers</h2>
+        <dl>
+          {numbers.map(({ value, label }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div className={styles.partners}>
+        <SponsorSection year={contactCommunityYear} sponsors={event?.sponsors} variant="about" />
+      </div>
+    </div>
   );
 }

@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { usePageTransition } from '@/components/layout/page-transition';
 import styles from './event-page.module.css';
 
-export function EventMotion({ children }: { children: ReactNode }) {
+export function EventMotion({ children, design }: { children: ReactNode; design?: 'v2' }) {
   const root = useRef<HTMLDivElement>(null);
   const { afterReveal } = usePageTransition();
 
@@ -62,5 +62,5 @@ export function EventMotion({ children }: { children: ReactNode }) {
     return () => media.revert();
   }), [afterReveal]);
 
-  return <div className={`main-event-page ${styles.page}`} ref={root}>{children}</div>;
+  return <div className={`main-event-page ${styles.page}`} data-event-v2={design ? '' : undefined} ref={root}>{children}</div>;
 }

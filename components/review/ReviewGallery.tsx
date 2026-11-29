@@ -4,7 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from
 import type { ReviewPhoto } from '@/lib/reviews';
 import styles from '@/app/review/review.module.css';
 
-const thumbnailSizes = '(max-width: 767px) calc((100vw - 50px) / 2), (max-width: 1199px) min(353px, calc((100vw - 96px) / 3)), 260px';
+const thumbnailSizes = '(max-width: 767px) calc((100vw - 56px) / 2), (max-width: 1199px) calc((100vw - 100px) / 3), 260px';
+const thumbnailLimit = 20;
 
 export function ReviewGallery({ photos, title }: { photos: readonly ReviewPhoto[]; title: string }) {
   const [index, setIndex] = useState<number | null>(null);
@@ -81,11 +82,11 @@ export function ReviewGallery({ photos, title }: { photos: readonly ReviewPhoto[
     <section className={styles.gallery} aria-labelledby="review-gallery-title" data-review-gallery>
       <div className={styles.galleryHeader}>
         <h2 id="review-gallery-title">Photo Gallery</h2>
-        <p>{photos.length} {photos.length === 1 ? 'Photo' : 'Photos'}</p>
+        <p>{photos.length > thumbnailLimit ? `${thumbnailLimit} / ${photos.length}` : photos.length} {photos.length === 1 ? 'Photo' : 'Photos'}</p>
       </div>
       {photos.length ? (
         <ul className={styles.photos} role="list">
-          {photos.map((photo, position) => (
+          {photos.slice(0, thumbnailLimit).map((photo, position) => (
             <li key={photo.id}>
               <button type="button" className={styles.thumbnail} aria-label={`${photo.alt} 확대 보기`} onClick={(event) => {
                 opener.current = event.currentTarget;

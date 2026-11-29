@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 import { DEMO_DAY_REGISTRATION_URL } from '@/lib/site';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { ImmersiveLogo } from './immersive-logo';
-import { createHomeMotion, INTRO_SESSION_KEY } from './home-motion';
+import { createEditorialMotion, createHomeMotion, INTRO_SESSION_KEY } from './home-motion';
 import { usePageTransition } from '@/components/layout/page-transition';
 import styles from './immersive-home.module.css';
 
@@ -23,7 +23,7 @@ function rememberIntro() {
   try { sessionStorage.setItem(INTRO_SESSION_KEY, '1'); } catch { /* Storage may be disabled. */ }
 }
 
-export function ImmersiveHome({ children }: { children: ReactNode }) {
+export function ImmersiveHome({ children, hero }: { children: ReactNode; hero?: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const skip = useRef<(() => void) | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -49,6 +49,7 @@ export function ImmersiveHome({ children }: { children: ReactNode }) {
         setPlaying(false);
         return;
       }
+      if (hero) return createEditorialMotion(element);
       return createHomeMotion(element, {
         shouldPlay: !hasSeenIntro(),
         onStart: rememberIntro,
@@ -62,11 +63,11 @@ export function ImmersiveHome({ children }: { children: ReactNode }) {
       media.revert();
       element.style.removeProperty('--landing-nav-height');
     };
-  }), [afterReveal]);
+  }), [afterReveal, hero]);
 
   return (
     <div className={styles.landing} ref={root}>
-      <section className={styles.hero} aria-labelledby="home-brand-title" data-home-hero>
+      {hero ?? <section className={styles.hero} aria-labelledby="home-brand-title" data-home-hero>
         <div className={styles.ambient} aria-hidden="true" data-home-lights />
         <div className={styles.particles} aria-hidden="true">
           {particles.map(([x, y], index) => (
@@ -96,7 +97,7 @@ export function ImmersiveHome({ children }: { children: ReactNode }) {
             root.current?.querySelector<HTMLElement>('#home-brand-title')?.focus({ preventScroll: true });
           }}>Skip Animation</button>
         )}
-      </section>
+      </section>}
       {children}
     </div>
   );

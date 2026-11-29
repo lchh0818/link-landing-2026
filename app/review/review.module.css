@@ -1,24 +1,56 @@
-:global(body):has(.page) { background: var(--dark-gradient); }
+@font-face {
+  font-family: "Review Inter";
+  src: url("/fonts/home-inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Review Noto";
+  src: url("/fonts/home-noto.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:global(body):has([data-review-v2]) {
+  --brand-shell-font: "Review Inter", "Review Noto";
+  gap: 0;
+  background: var(--color-background);
+}
 
 .page {
   display: grid;
-  gap: 40px;
+  --review-accent-text: color-mix(in srgb, var(--color-primary), var(--color-text-primary) 42%);
+  gap: 32px;
   width: 100%;
   max-width: 1088px;
   margin-inline: auto;
-  color: var(--dark-text);
-  font-family: "SUIT Web", var(--font-home);
+  padding-bottom: clamp(64px, 8vw, 156px);
+  color: var(--color-text-primary);
+  font-family: var(--brand-shell-font), "SUIT Web", var(--font);
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
 
-.intro { display: grid; justify-items: start; gap: 14px; }
-.intro h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; font-weight: 800; }
-.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--dark-accent); }
-.copy { color: var(--dark-muted); font-size: 16px; line-height: 1.65; max-width: 900px; }
-.meta { color: var(--dark-text); font-size: 14px; }
-.back { display: inline-flex; width: fit-content; min-height: 44px; align-items: center; color: var(--dark-accent); font-size: 14px; }
+.index { gap: 36px; padding-top: clamp(48px, 7.3vw, 140px); }
+.detail { padding-top: clamp(34px, 5.365vw, 103px); }
+.intro { display: grid; justify-items: start; gap: 16px; }
+.index .intro { gap: 14px; }
+.intro h1 {
+  font-family: "Review Noto", "SUIT Web", var(--font);
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.25;
+  font-weight: 700;
+}
+.eyebrow { font-size: 12px; color: var(--review-accent-text); }
+.copy { color: var(--color-text-secondary); font-size: 16px; line-height: 1.65; }
+.index .copy { line-height: 1.25; }
+.meta { color: var(--color-text-secondary); font-size: 14px; }
+.back { display: inline-flex; width: fit-content; min-height: 44px; align-items: center; gap: 6px; color: var(--review-accent-text); font-size: 14px; }
+.intro .back { margin-bottom: -12px; }
 .back:hover { text-decoration: underline; }
+.returnLink { justify-self: center; color: var(--color-text-primary); }
+.page :is(.back, .thumbnail):focus-visible { outline: 2px solid var(--review-accent-text); }
 
 .cards {
   display: grid;
@@ -29,14 +61,13 @@
   list-style: none;
 }
 
-.gallery { display: grid; gap: 16px; padding-block-start: 24px; border-top: 1px solid #4b465c; }
+.gallery { display: grid; gap: 16px; }
 .galleryHeader { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .galleryHeader h2 { font-size: 24px; }
-.galleryHeader p, .empty { color: var(--dark-muted); font-size: 14px; }
-.empty { padding: 24px; background: #211d33; }
+.galleryHeader p, .empty { color: var(--color-text-secondary); font-size: 14px; }
 .photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.thumbnail { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; overflow: hidden; background: #211d33; }
-.thumbnail img { width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
+.thumbnail { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden; background: var(--color-surface); }
+.thumbnail img { width: 100%; height: 100%; object-fit: cover; }
 
 .dialog {
   position: fixed;
@@ -53,32 +84,32 @@
 }
 
 .dialog[open] { animation: lightbox-in 180ms ease both; }
-.dialog[data-closing="true"] { animation: lightbox-out 180ms ease both; }
+.dialog[open][data-closing="true"] { animation: lightbox-out 180ms ease both; }
 .dialog::backdrop { background: rgb(12 10 20 / 94%); }
 .dialogHeader, .dialogNav { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .dialogHeader h2 { font-size: 20px; }
 .dialog button { display: grid; place-items: center; min-height: 44px; min-width: 44px; border: 0; background: transparent; color: inherit; font-size: 23px; }
 .dialog button:disabled { opacity: .4; cursor: default; }
-.dialog button:focus-visible { outline-color: #b9a9ff; outline-offset: -2px; }
+.dialog button:focus-visible { outline-color: var(--review-accent-text); outline-offset: -2px; }
 .fullImage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: min(72vh, 72dvh, 780px); touch-action: pan-y; }
 .fullImage img { width: 100%; height: 100%; object-fit: contain; }
 
 @keyframes lightbox-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes lightbox-out { to { opacity: 0; transform: translateY(8px); } }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .thumbnail:hover img { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] { animation: none; }
 }
 
 @media (max-width: 1199px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
   .page { gap: 28px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
-  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .copy { font-size: 15px; }
   .galleryHeader h2 { font-size: 20px; }
 }

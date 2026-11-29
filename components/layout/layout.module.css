@@ -70,9 +70,81 @@
 
 .navMarker span[data-active="true"] { opacity: 1; }
 
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .headerBar {
+  background: var(--color-background);
+  border-bottom: 0;
+  color: var(--color-text-primary);
+  font-family: var(--brand-shell-font, "Link Inter"), "SUIT Web", var(--font);
+}
+
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .headerBar .header {
+  width: auto;
+  max-width: none;
+  margin-inline: clamp(var(--gutter), 3.8vw, 73px);
+}
+
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .header > a {
+  gap: 5px;
+  font-size: 20px;
+  color: #f8fafc;
+}
+
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .header > a img { width: 21px; }
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .header > a span::after { content: "."; }
+
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav {
+  gap: 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--color-primary);
+}
+
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav a::after { display: none; }
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav a:focus-visible {
+  color: color-mix(in srgb, var(--color-primary), white 40%);
+}
+:global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .navMarker span { background: var(--color-primary); }
+
+@media (min-width: 768px) {
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .headerBar .header {
+    min-height: clamp(80px, 5.261vw, 101px);
+    padding-top: 10px;
+  }
+
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav li:not(.navMarker) {
+    width: clamp(94px, 8.02vw, 154px);
+  }
+
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav a {
+    display: grid;
+    place-items: center;
+    min-height: 43px;
+    padding: 0 10px;
+  }
+
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav li + li:not(.navMarker) {
+    border-inline-start: 1px solid #cccfd2;
+  }
+}
+
+@media (min-width: 1200px) {
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .navigation { margin-right: clamp(0px, 14.86vw - 178.32px, 107px); }
+}
+
+@media (max-width: 767px) {
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .headerBar .header { min-height: 64px; }
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav { background: var(--color-background); border-color: var(--color-surface); }
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .menuToggle { border-color: var(--color-surface); }
+  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .menuToggle:is(:hover, :focus-visible) { border-color: var(--color-primary); }
+}
+
 .footer {
-  background: #fff;
-  color: #354561;
+  background: var(--color-footer-background);
+  color: var(--color-footer-text);
   font-family: "SUIT Web", var(--font);
 }
 

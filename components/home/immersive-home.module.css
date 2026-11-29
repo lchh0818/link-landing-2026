@@ -3,6 +3,18 @@
   background: #191726;
 }
 
+:global(body):has(.landing [data-motion-hero]),
+.landing:has([data-motion-hero]) {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+:global(body):has(.landing [data-motion-hero]),
+.landing:has([data-motion-hero]) {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
 :global(main):has(> .landing) {
   width: 100%;
   max-width: none;

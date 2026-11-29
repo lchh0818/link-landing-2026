@@ -14,19 +14,18 @@ type MemberClubYear = {
   clubs: readonly MemberClub[];
 };
 
-export const contactCommunityYear = 2025;
+export const contactCommunityYear = 2026;
 
 // The original Club component lists participating schools collectively.
 // Add a club's school or URL once that relationship is confirmed.
 export const memberClubYears: Partial<Record<number, MemberClubYear>> = {
-  2025: {
+  2026: {
     schools: [
       '한국디지털미디어고등학교',
-      '부산소프트웨어마이스터고등학교',
       '선린인터넷고등학교',
       '미림마이스터고등학교',
-      '경북소프트웨어마이스터고등학교',
       '단국대학교부속소프트웨어고등학교',
+      '웨이메이커스쿨',
     ],
     clubs: [
       { id: 'luna', name: 'LUNA', logo: '/club-logo/LUNA.svg', displayOrder: 1, height: 78, isActive: true },

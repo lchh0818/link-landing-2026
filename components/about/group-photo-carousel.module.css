@@ -88,6 +88,13 @@
 .playback { width: 24px; }
 .playback svg { width: 20px; height: auto; }
 
+.carousel[data-carousel-variant='about-v2'] { max-width: 805px; }
+.carousel[data-carousel-variant='about-v2'] .viewport { border-radius: 5.18px; }
+.carousel[data-carousel-variant='about-v2'] .controls { margin-top: 12px; gap: 8px; color: var(--color-text-secondary); }
+.carousel[data-carousel-variant='about-v2'] .dots { margin-inline: 0; }
+.carousel[data-carousel-variant='about-v2'] .dot::before { width: 6px; height: 5px; background: #a0a0a0; }
+.carousel[data-carousel-variant='about-v2'] .dot[aria-current='true']::before { background: var(--color-primary); }
+
 @media (max-width: 767px), (pointer: coarse) {
   .controls { flex-wrap: wrap; gap: 4px 8px; }
   .dots { flex-wrap: wrap; justify-content: center; max-width: 100%; margin-inline: 0; }

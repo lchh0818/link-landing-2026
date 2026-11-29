@@ -30,12 +30,17 @@ function subscribeToVisibility(notify: () => void) {
 
 type Photo = GroupPhoto & { available: boolean };
 
-export function GroupPhotoCarousel({ photos }: { photos: readonly [Photo, ...Photo[]] }) {
+export function GroupPhotoCarousel({ photos, variant }: {
+  photos: readonly [Photo, ...Photo[]];
+  variant?: 'about-v2';
+}) {
   const count = photos.length;
   const [track, setTrack] = useState({ index: 1, instant: true });
   const [playOverride, setPlayOverride] = useState<boolean | null>(null);
   const [dragging, setDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [failedImages, setFailedImages] = useState<ReadonlySet<string>>(() => new Set());
   const gesture = useRef<{ id: number; x: number; y: number } | null>(null);
   const reducedMotion = useSyncExternalStore(
@@ -45,7 +50,7 @@ export function GroupPhotoCarousel({ photos }: { photos: readonly [Photo, ...Pho
   );
   const visible = useSyncExternalStore(subscribeToVisibility, () => !document.hidden, () => false);
   const playing = playOverride ?? !reducedMotion;
-  const isAutoplaying = playing && visible && count > 1 && !dragging;
+  const isAutoplaying = playing && visible && count > 1 && !dragging && !hovered && !focused;
   const looping = track.index === 0 || track.index === count + 1;
   const activeIndex = (track.index - 1 + count) % count;
 
@@ -139,7 +144,16 @@ export function GroupPhotoCarousel({ photos }: { photos: readonly [Photo, ...Pho
   ];
 
   return (
-    <section className={styles.carousel} aria-label="Link 단체 사진" aria-roledescription="캐러셀">
+    <section
+      className={styles.carousel}
+      data-carousel-variant={variant}
+      aria-label="Link 단체 사진"
+      aria-roledescription="캐러셀"
+      onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
+    >
       <div
         className={styles.viewport}
         data-dragging={dragging}
@@ -215,13 +229,13 @@ export function GroupPhotoCarousel({ photos }: { photos: readonly [Photo, ...Pho
           aria-label={playing ? '자동 재생 일시 정지' : '자동 재생 시작'}
           onClick={() => setPlayOverride(!playing)}
         >
-          <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true">
+          {playing && variant === 'about-v2' ? <img src="/assets/about/pause.svg" alt="" /> : <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true">
             {playing ? (
               <path d="M9 5h2v14H9zm4 0h2v14h-2z" fill="currentColor" />
             ) : (
               <path d="m9 5 10 7-10 7z" fill="currentColor" />
             )}
-          </svg>
+          </svg>}
         </button>
       </div>
       <p className="sr-only" aria-live={isAutoplaying ? 'off' : 'polite'}>

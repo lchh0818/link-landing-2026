@@ -5,9 +5,10 @@ import styles from './event-program.module.css';
 type EventSponsorsProps = {
   sponsors: EventSponsorsData;
   headingLevel: 'h2' | 'h3';
+  logoCards?: boolean;
 };
 
-export function EventSponsors({ sponsors, headingLevel: Heading }: EventSponsorsProps) {
+export function EventSponsors({ sponsors, headingLevel: Heading, logoCards }: EventSponsorsProps) {
   const groups = [
     { id: 'event-sponsors-title', title: '행사 후원', logos: sponsors.event },
     { id: 'venue-sponsors-title', title: '공간 후원', logos: sponsors.venue },
@@ -19,7 +20,7 @@ export function EventSponsors({ sponsors, headingLevel: Heading }: EventSponsors
         <section className={styles.sponsorGroup} key={id} aria-labelledby={id}>
           <Heading id={id}>{title}</Heading>
           <ul className={styles.logoGrid} role="list" data-sponsor-grid>
-            {logos.map((sponsor) => <SponsorLogo key={sponsor.logo} sponsor={sponsor} />)}
+            {logos.map((sponsor) => <SponsorLogo key={sponsor.logo} sponsor={sponsor} card={logoCards} />)}
           </ul>
         </section>
       ))}

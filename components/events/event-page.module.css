@@ -1,3 +1,24 @@
+@font-face {
+  font-family: "Link Event Inter";
+  src: url("/fonts/home-inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Link Event Noto";
+  src: url("/fonts/home-noto.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Link Event Roboto";
+  src: url("/fonts/about-roboto.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :global(body):has(.page) {
   row-gap: 25px;
   background: var(--dark-gradient);
@@ -175,4 +196,112 @@
   .speakerCard { --speaker-offset: 8px; }
   .speakerFront { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; min-height: 0; }
   .speakerHeading h2 { font-size: 28px; }
+}
+
+:global(body):has([data-event-v2]) {
+  --brand-shell-font: "Link Event Inter", "Link Event Noto";
+  row-gap: 0;
+  background: var(--color-background);
+}
+
+.page[data-event-v2] {
+  gap: 0;
+  color: var(--color-text-primary);
+  font-family: var(--brand-shell-font), "SUIT Web", var(--font);
+}
+
+.page[data-event-v2] .hero {
+  grid-template-columns: minmax(0, 545.95fr) minmax(0, 52.1fr) minmax(0, 1161.95fr);
+  width: min(calc(100% - 2 * clamp(20px, 4.167vw, 80px)), 1760px);
+  min-height: clamp(490px, 47vw, 799px);
+  padding-top: clamp(24px, 2.084vw, 40px);
+}
+
+.page[data-event-v2] .heroPhoto {
+  margin: 0;
+  height: clamp(360px, 37vw, 622px);
+  aspect-ratio: auto;
+  background: var(--color-surface-secondary);
+}
+
+.page[data-event-v2] .heroPanel {
+  align-content: start;
+  gap: 0;
+  min-height: clamp(414px, 36vw, 602px);
+  aspect-ratio: auto;
+  margin-top: clamp(50px, 4.64vw, 89px);
+  padding: clamp(36px, 3.803vw, 73px) clamp(20px, 2.2vw, 42px) 42px clamp(24px, 11vw - 70.68px, 140.52px);
+  background:
+    radial-gradient(ellipse at 94% 90%, #221870 0%, transparent 53%),
+    radial-gradient(ellipse at 7% 88%, var(--color-primary) 0%, transparent 67%),
+    radial-gradient(ellipse at 6% 13%, #555979 0%, transparent 79%),
+    var(--color-background);
+}
+
+.page[data-event-v2] .heroPanel h1 {
+  font: 700 clamp(31px, 3.2vw, 56px)/1.2 "Link Event Roboto", var(--brand-shell-font), var(--font);
+  letter-spacing: normal;
+}
+
+.page[data-event-v2] .heroTitle { font-weight: inherit; }
+.page[data-event-v2] .heroPanel > p {
+  margin-top: clamp(16px, 1.25vw, 24px);
+  max-width: 305px;
+  color: var(--color-text-primary);
+  font-size: 15.6px;
+  line-height: 1.846;
+}
+
+.page[data-event-v2] .registration {
+  min-width: 149px;
+  min-height: 51px;
+  margin-top: clamp(26px, 2.92vw, 56px);
+  border-radius: 60px;
+  background: #e5ebfa;
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: .05em;
+}
+
+.page[data-event-v2] .registration:hover { background: white; color: var(--color-primary); }
+.page[data-event-v2] .content { gap: 60px; padding-block: clamp(48px, 4.167vw, 80px); }
+.page[data-event-v2] .speakerFront { background: var(--color-surface); }
+.page[data-event-v2] .speakerCard::before,
+.page[data-event-v2] .portrait { background: #292b2e; }
+.page[data-event-v2] .speakerHeading > p,
+.page[data-event-v2] .affiliation,
+.page[data-event-v2] .speakerSession,
+.page[data-event-v2] .topicDescription { color: var(--color-text-secondary); }
+.page[data-event-v2] .speakerInfo h3,
+.page[data-event-v2] .topic { color: var(--color-text-primary); }
+.page[data-event-v2] .topic { border: 0; padding-top: 0; }
+
+@media (min-width: 1200px) {
+  .page[data-event-v2] .hero {
+    width: min(calc(100% - 160px), 1760px);
+    min-height: 799px;
+    padding-top: 40px;
+  }
+
+  .page[data-event-v2] .heroPhoto { height: 622px; }
+  .page[data-event-v2] .heroPanel { min-height: 602px; margin-top: 89px; padding-top: 73px; }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .page[data-event-v2] .hero {
+    grid-template-columns: minmax(0, 39fr) minmax(0, 5fr) minmax(0, 56fr);
+    padding-bottom: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page[data-event-v2] .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .page[data-event-v2] .heroPhoto { height: auto; aspect-ratio: 16 / 9; }
+  .page[data-event-v2] .heroPanel { min-height: 0; margin: 0; padding: 28px 24px; }
+  .page[data-event-v2] .registration { min-height: 47px; }
+  .page[data-event-v2] .content { gap: 44px; }
 }
