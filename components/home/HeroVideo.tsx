@@ -1,285 +1,258 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import styles from './hero.module.css';
 
-const poster = '/videos/link-hero-cinematic-poster.webp';
 const motionQuery = '(prefers-reduced-motion: reduce)';
-const mobileQuery = '(max-width: 767px)';
 const playbackQuery = '(prefers-reduced-motion: no-preference)';
-const startupTimeout = 10_000;
-type Phase = 'INTRO' | 'TRANSITION' | 'AMBIENT';
+const mobileQuery = playbackQuery + ' and (max-width: 767px)';
+const introPoster = '/videos/link-intro-remotion-poster.webp';
+const ambientPoster = '/videos/link-hero-cinematic-poster.webp';
 
-function subscribeToMedia(update: () => void) {
-  const queries = [matchMedia(motionQuery), matchMedia(mobileQuery)];
-  queries.forEach(query => query.addEventListener('change', update));
-  return () => queries.forEach(query => query.removeEventListener('change', update));
+type Status = 'loading' | 'playing' | 'failed';
+
+function subscribeToMotion(notify: () => void) {
+  const query = matchMedia(motionQuery);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
 }
 
-function getMedia() {
-  if (matchMedia(motionQuery).matches) return 'reduced';
-  return matchMedia(mobileQuery).matches ? 'mobile' : 'desktop';
-}
-
-const getServerMedia = () => 'desktop' as const;
-
-export function HeroVideo() {
-  const media = useSyncExternalStore(subscribeToMedia, getMedia, getServerMedia);
-  const [phase, setPhase] = useState<Phase>('INTRO');
-  const [introEnded, setIntroEnded] = useState(false);
-  const [ambientReady, setAmbientReady] = useState(false);
-  const introVideo = useRef<HTMLVideoElement>(null);
-  const introFailed = useRef(false);
-
-  useLayoutEffect(() => {
-    if (matchMedia(motionQuery).matches) {
-      introVideo.current?.pause();
-      setPhase('AMBIENT');
-    }
-  }, []);
-
-  const reportIntroFailure = useCallback((element: HTMLVideoElement, reason: unknown) => {
-    if (introFailed.current || matchMedia(motionQuery).matches) return;
-    introFailed.current = true;
-    console.warn('[Link Hero] Intro video failed', {
-      reason: reason instanceof Error || reason instanceof DOMException ? reason.message : String(reason),
-      source: element.currentSrc,
-      readyState: element.readyState,
-      currentTime: element.currentTime,
-      mediaError: element.error?.code ?? null,
-    });
-    element.pause();
-    setPhase('AMBIENT');
-  }, []);
+function usePlayback(
+  ref: RefObject<HTMLVideoElement | null>,
+  enabled: boolean,
+  pausedByUser: boolean,
+) {
+  const [status, setStatus] = useState<Status>('loading');
 
   useEffect(() => {
-    if (media === 'reduced') {
-      introVideo.current?.pause();
-      setPhase('AMBIENT');
+    const video = ref.current;
+    if (!video) return;
+    if (!enabled || pausedByUser || matchMedia(motionQuery).matches) {
+      if (!video.paused) video.pause();
       return;
     }
-    const element = introVideo.current;
-    if (!element || phase !== 'INTRO' || introEnded) return;
-    // Native autoplay can exhaust the sources before React attaches the error handlers.
-    if (element.error || (element.currentSrc && element.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)) {
-      reportIntroFailure(element, element.error?.message || 'No playable intro source');
-      return;
-    }
+
     let active = true;
-    element.muted = true;
-    void element.play().catch(error => {
-      if (active && error?.name !== 'AbortError') reportIntroFailure(element, error);
-    });
-    return () => { active = false; };
-  }, [media, phase, introEnded, reportIntroFailure]);
+    let attempted = false;
+    let pending = false;
+    let failed = false;
+    let retryUsed = false;
+    let reachedLoopEnd = false;
+    video.defaultMuted = true;
+    video.muted = true;
 
-  const beginCrossfade = useCallback(() => {
-    if (phase === 'TRANSITION') setAmbientReady(true);
-  }, [phase]);
+    function onPlaying() {
+      if (!active) return;
+      failed = false;
+      document.removeEventListener('click', retryOnInteraction, true);
+      setStatus('playing');
+    }
 
-  useEffect(() => {
-    if (phase !== 'TRANSITION' || !ambientReady) return;
-    // The CSS transition normally completes the handover. Also finish if its event is suppressed.
-    const completion = window.setTimeout(() => setPhase('AMBIENT'), 450);
-    return () => window.clearTimeout(completion);
-  }, [ambientReady, phase]);
+    function fail(reason: unknown) {
+      if (!video || !active || failed) return;
+      failed = true;
+      const error = reason instanceof Error || reason instanceof DOMException ? reason : null;
+      console.warn('[Link Hero] Video playback failed', {
+        role: video.dataset.videoRole,
+        name: error?.name ?? 'MediaError',
+        message: error?.message ?? String(reason),
+        source: video.currentSrc,
+        currentTime: video.currentTime,
+        readyState: video.readyState,
+        networkState: video.networkState,
+        mediaError: video.error?.code ?? null,
+      });
+      setStatus('failed');
+      if (error?.name === 'NotAllowedError' && !retryUsed) {
+        document.addEventListener('click', retryOnInteraction, true);
+      }
+    }
 
+    function requestPlayback() {
+      if (!video || !active || attempted || pending || failed || !video.paused || video.ended || document.hidden) return;
+      attempted = true;
+      pending = true;
+      video.defaultMuted = true;
+      video.muted = true;
+      void video.play().then(() => {
+        pending = false;
+        onPlaying();
+      }, error => {
+        pending = false;
+        if (!active || !video.paused) return;
+        if (error?.name === 'AbortError') {
+          attempted = false;
+          return;
+        }
+        fail(error);
+      });
+    }
+
+    function retryOnInteraction(event: MouseEvent) {
+      if (!event.isTrusted || !video) return;
+      document.removeEventListener('click', retryOnInteraction, true);
+      retryUsed = true;
+      failed = false;
+      attempted = false;
+      requestPlayback();
+    }
+
+    function onReady() {
+      if (!video) return;
+      if (!video.paused && video.currentTime > 0 && !video.ended) onPlaying();
+      else if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) requestPlayback();
+    }
+
+    function onError(event: Event) {
+      if (!video) return;
+      if (event.target === video || event.target === video.lastElementChild) {
+        fail(video.error?.message || 'No playable video source');
+      }
+    }
+
+    function onVisible() {
+      if (document.hidden || failed) return;
+      attempted = false;
+      onReady();
+    }
+
+    function onLoop(event: Event) {
+      if (!video || failed) return;
+      if (event.type === 'timeupdate' && video.currentTime >= 0.5) {
+        reachedLoopEnd = video.duration - video.currentTime < 0.75;
+      }
+      const rewound = reachedLoopEnd && video.currentTime < 0.5 && video.paused && !video.seeking;
+      if (!video.ended && !rewound) return;
+      reachedLoopEnd = false;
+      if (video.ended) video.currentTime = 0;
+      attempted = false;
+      requestPlayback();
+    }
+
+    const loopEvents = ['timeupdate', 'pause', 'seeked', 'ended'];
+    if (video.loop) loopEvents.forEach(event => video.addEventListener(event, onLoop));
+    video.addEventListener('canplay', onReady);
+    video.addEventListener('playing', onPlaying);
+    video.addEventListener('error', onError, true);
+    document.addEventListener('visibilitychange', onVisible);
+
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+      fail(video.error?.message || 'No playable video source');
+    } else {
+      onReady();
+    }
+
+    return () => {
+      active = false;
+      video.removeEventListener('canplay', onReady);
+      video.removeEventListener('playing', onPlaying);
+      video.removeEventListener('error', onError, true);
+      loopEvents.forEach(event => video.removeEventListener(event, onLoop));
+      document.removeEventListener('visibilitychange', onVisible);
+      document.removeEventListener('click', retryOnInteraction, true);
+    };
+  }, [ref, enabled, pausedByUser]);
+
+  return status;
+}
+
+function MediaSources({ file }: { file: string }) {
   return (
-    <div className={styles.mediaStack} data-hero-phase={phase} data-intro-ended={introEnded} data-crossfade={ambientReady}>
-      <VideoPlayback
-        media={media}
-        active={phase !== 'INTRO'}
-        onFrame={beginCrossfade}
-      />
-      {phase !== 'AMBIENT' && media !== 'reduced' && (
-        <div
-          className={`${styles.art} ${styles.introLayer}`}
-          aria-hidden="true"
-          inert
-          onTransitionEnd={event => {
-            if (phase === 'TRANSITION' && event.target === event.currentTarget && event.propertyName === 'opacity') {
-              setPhase('AMBIENT');
-            }
-          }}
-        >
-          <video
-            ref={introVideo}
-            className={styles.heroVideo}
-            data-video-role="intro"
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            poster="/videos/link-intro-remotion-poster.webp"
-            onEnded={() => {
-              setIntroEnded(true);
-              setPhase('TRANSITION');
-            }}
-            onError={event => {
-              if (event.target === event.currentTarget) {
-                reportIntroFailure(event.currentTarget, event.currentTarget.error?.message || 'Media error');
-              }
-            }}
-          >
-            <source src="/videos/link-intro-remotion-mobile.mp4" type="video/mp4" media={`${playbackQuery} and ${mobileQuery}`} />
-            <source src="/videos/link-intro-remotion.mp4" type="video/mp4" media={playbackQuery} />
-            <source src="/videos/link-intro-remotion.webm" type="video/webm" media={playbackQuery} onError={() => {
-              if (introVideo.current) reportIntroFailure(introVideo.current, 'No playable intro source');
-            }} />
-          </video>
-        </div>
-      )}
-    </div>
+    <>
+      <source src={file + '-mobile.mp4'} type="video/mp4" media={mobileQuery} />
+      <source src={file + '.mp4'} type="video/mp4" media={playbackQuery} />
+      <source src={file + '.webm'} type="video/webm" media={playbackQuery} />
+    </>
   );
 }
 
-function Poster() {
-  return <img className={styles.heroPoster} src={poster} alt="" width={1920} height={1080} fetchPriority="high" />;
-}
-
-function VideoPlayback({ media, active, onFrame }: {
-  media: ReturnType<typeof getMedia>;
-  active: boolean;
-  onFrame: () => void;
-}) {
-  const video = useRef<HTMLVideoElement>(null);
-  const previousMedia = useRef<typeof media | null>(null);
-  const lastFailure = useRef<string | null>(null);
-  const reachedLoopEnd = useRef(false);
-  const [status, setStatus] = useState<'loading' | 'playing' | 'blocked' | 'error'>('loading');
-  const reduced = media === 'reduced';
-
-  const reportFailure = useCallback((element: HTMLVideoElement, failure: unknown) => {
-    if (matchMedia(motionQuery).matches) return;
-    const exception = failure instanceof DOMException || failure instanceof Error ? failure : null;
-    const message = exception ? `${exception.name}: ${exception.message}` : String(failure);
-    if (lastFailure.current === message) return;
-    lastFailure.current = message;
-    console.warn('[Link Hero] Video playback failed', {
-      message,
-      source: element.currentSrc || null,
-      mediaError: element.error?.code ?? null,
-      readyState: element.readyState,
-    });
-    setStatus(exception?.name === 'NotAllowedError' ? 'blocked' : 'error');
-  }, []);
+export function HeroVideo() {
+  const reduced = useSyncExternalStore(subscribeToMotion, () => matchMedia(motionQuery).matches, () => false);
+  const intro = useRef<HTMLVideoElement>(null);
+  const ambient = useRef<HTMLVideoElement>(null);
+  const [introEnded, setIntroEnded] = useState(false);
+  const [handoverComplete, setHandoverComplete] = useState(false);
+  const [pausedByUser, setPausedByUser] = useState(false);
+  const introStatus = usePlayback(intro, !reduced && !introEnded, pausedByUser);
+  const ambientStatus = usePlayback(ambient, !reduced && introEnded, pausedByUser);
+  const crossfade = !reduced && introEnded && ambientStatus === 'playing';
+  const phase = reduced || (!introEnded && introStatus === 'failed') || (introEnded && ambientStatus === 'failed')
+    ? 'FALLBACK'
+    : handoverComplete
+      ? 'AMBIENT_PLAYING'
+      : introEnded
+        ? 'TRANSITION'
+        : introStatus === 'playing'
+          ? 'INTRO_PLAYING'
+          : 'INTRO_LOADING';
 
   useEffect(() => {
-    const element = video.current;
-    if (!element) return;
-    // The server includes the video and responsive sources. Re-select on later media changes.
-    const selection = getMedia();
-    const changed = previousMedia.current !== null && previousMedia.current !== selection;
-    previousMedia.current = selection;
-    if (changed) {
-      setStatus('loading');
-      lastFailure.current = null;
-      reachedLoopEnd.current = false;
-      element.load();
-    }
-    if (selection === 'reduced' || !active) {
-      element.pause();
-      return;
-    }
-    let current = true;
-    element.muted = true;
-    if (!element.paused && element.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) setStatus('playing');
-    void element.play().catch(error => {
-      if (current && error?.name !== 'AbortError') reportFailure(element, error);
-    });
-    return () => { current = false; };
-  }, [active, media, reportFailure]);
+    if (!crossfade || handoverComplete) return;
+    const finish = window.setTimeout(() => setHandoverComplete(true), 450);
+    return () => window.clearTimeout(finish);
+  }, [crossfade, handoverComplete]);
 
-  useEffect(() => {
-    const element = video.current;
-    if (!element || !active || status !== 'playing') return;
-    if (typeof element.requestVideoFrameCallback === 'function') {
-      const frame = element.requestVideoFrameCallback(onFrame);
-      return () => element.cancelVideoFrameCallback(frame);
-    }
-    const frame = requestAnimationFrame(onFrame);
-    return () => cancelAnimationFrame(frame);
-  }, [active, onFrame, status]);
-
-  useEffect(() => {
-    if (reduced || !active || status !== 'loading') return;
-    const timeout = window.setTimeout(() => {
-      const element = video.current;
-      if (element) reportFailure(element, 'Timed out waiting for video playback');
-    }, startupTimeout);
-    return () => window.clearTimeout(timeout);
-  }, [active, reduced, status, reportFailure]);
-
-  async function retry() {
-    const element = video.current;
-    if (!element) return;
-    lastFailure.current = null;
-    if (status === 'error') element.load();
-    setStatus('loading');
-    try {
-      await element.play();
-    } catch (error) {
-      if (video.current === element && (error as Error)?.name !== 'AbortError') reportFailure(element, error);
-    }
-  }
-
-  function noPlayableSource() {
-    const element = video.current;
-    if (element) reportFailure(element, 'No playable video source');
-  }
-
-  function resumeLoop(element: HTMLVideoElement) {
-    if (matchMedia(motionQuery).matches) return;
-    const rewound = reachedLoopEnd.current && element.currentTime < 0.5;
-    // Some WebKit players seek to the beginning for a native loop but stay paused.
-    if (!element.ended && (!rewound || !element.paused || element.seeking)) return;
-    reachedLoopEnd.current = false;
-    if (element.ended) element.currentTime = 0;
-    void element.play().catch(error => {
-      if (video.current === element && error?.name !== 'AbortError') reportFailure(element, error);
-    });
-  }
+  const ambientVisible = !reduced && ambientStatus === 'playing';
+  const introVisible = !reduced && introStatus !== 'failed';
+  const canPause = !reduced && (phase === 'INTRO_PLAYING' || phase === 'AMBIENT_PLAYING' || (phase === 'TRANSITION' && crossfade));
 
   return (
-    <>
-      <div className={styles.art} data-video-status={reduced ? 'reduced' : status} aria-hidden="true" inert>
-        <Poster />
+    <div className={styles.mediaStack} data-hero-phase={phase} data-intro-ended={introEnded} data-crossfade={crossfade}>
+      <div className={styles.art} data-video-status={ambientVisible ? 'playing' : 'poster'} aria-hidden="true">
+        <img className={styles.heroPoster} src={ambientPoster} alt="" width={1920} height={1080} />
         <video
-          ref={video}
+          ref={ambient}
           className={styles.heroVideo}
           data-video-role="ambient"
-          autoPlay={active}
+          autoPlay={!reduced && introEnded && !pausedByUser}
           muted
-          loop
           playsInline
-          preload="auto"
-          poster={poster}
-          onPlaying={() => { lastFailure.current = null; setStatus('playing'); }}
-          onTimeUpdate={({ currentTarget: element }) => {
-            if (element.currentTime >= 0.5) reachedLoopEnd.current = element.duration - element.currentTime < 0.75;
-            resumeLoop(element);
-          }}
-          onPause={({ currentTarget }) => resumeLoop(currentTarget)}
-          onSeeked={({ currentTarget }) => resumeLoop(currentTarget)}
-          onEnded={({ currentTarget }) => resumeLoop(currentTarget)}
-          onError={event => {
-            if (event.target === event.currentTarget) {
-              reportFailure(event.currentTarget, event.currentTarget.error?.message || 'Media error');
-            }
-          }}
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
+          loop
+          preload={reduced ? 'none' : introEnded ? 'auto' : 'metadata'}
+          poster={ambientPoster}
+          tabIndex={-1}
         >
-          <source src="/videos/link-hero-cinematic-mobile.mp4" type="video/mp4" media={`${playbackQuery} and ${mobileQuery}`} onError={() => {
-            if (matchMedia(mobileQuery).matches) noPlayableSource();
-          }} />
-          <source src="/videos/link-hero-cinematic.mp4" type="video/mp4" media={`${playbackQuery} and (width > 767px)`} />
-          <source src="/videos/link-hero-cinematic.webm" type="video/webm" media={`${playbackQuery} and (width > 767px)`} onError={noPlayableSource} />
+          <MediaSources file="/videos/link-hero-cinematic" />
         </video>
       </div>
-      {active && !reduced && (status === 'blocked' || status === 'error') && (
-        <button type="button" className={styles.videoRetry} onClick={retry}>
-          {status === 'blocked' ? '배경 영상 재생' : '배경 영상 다시 시도'}
+      {!handoverComplete && (
+        <div className={`${styles.art} ${styles.introLayer}`} aria-hidden="true" data-playback={introVisible ? introStatus : 'poster'}>
+          <img className={styles.heroPoster} src={introPoster} alt="" width={1920} height={1080} fetchPriority="high" />
+          <video
+            ref={intro}
+            className={styles.heroVideo}
+            data-video-role="intro"
+            autoPlay={!reduced && !pausedByUser}
+            muted
+            playsInline
+            controls={false}
+            disablePictureInPicture
+            disableRemotePlayback
+            loop={false}
+            preload={reduced ? 'none' : 'auto'}
+            poster={introPoster}
+            tabIndex={-1}
+            onEnded={() => setIntroEnded(true)}
+          >
+            <MediaSources file="/videos/link-intro-remotion" />
+          </video>
+        </div>
+      )}
+      {canPause && (
+        <button
+          type="button"
+          className={styles.motionPause}
+          aria-label={pausedByUser ? '배경 모션 일시 정지 해제' : '배경 모션 일시 정지'}
+          onClick={() => setPausedByUser(value => !value)}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={pausedByUser ? 'M8 5v14l11-7z' : 'M8 5h3v14H8zm5 0h3v14h-3z'} />
+          </svg>
         </button>
       )}
-    </>
+    </div>
   );
 }

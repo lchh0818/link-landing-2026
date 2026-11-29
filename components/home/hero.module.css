@@ -84,6 +84,7 @@
 .mediaStack { display: contents; }
 .introLayer { opacity: 1; transition: opacity 400ms ease-in-out; }
 .introLayer .heroVideo { opacity: 1; transition: none; }
+.introLayer[data-playback="poster"] .heroVideo { opacity: 0; }
 .mediaStack[data-intro-ended="true"] .art[data-video-status="playing"] .heroVideo { transition: none; }
 .mediaStack[data-hero-phase="TRANSITION"][data-crossfade="true"] .introLayer { opacity: 0; }
 
@@ -96,13 +97,15 @@
   .introLayer { display: none; }
 }
 
-.videoRetry {
+.motionPause {
   position: absolute;
   z-index: 1;
   inset: auto var(--hero-gutter) 10px auto;
   min-height: 44px;
   min-width: 44px;
-  padding: 8px 12px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 1px solid #ffffff80;
   border-radius: 4px;
   background: #181a1c;
