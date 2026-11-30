@@ -411,19 +411,19 @@
     "cover": {
       "id": "cover",
       "alt": "",
-      "hash": "e368dcea9363a12f",
-      "originalBytes": 13170767,
+      "hash": "dd57cd1160ba4d79",
+      "originalBytes": 21311848,
       "small": {
-        "src": "/images/review/2024/thumbnail/cover-e368dcea9363a12f-400.webp",
+        "src": "/images/review/2024/thumbnail/cover-dd57cd1160ba4d79-400.webp",
         "width": 400,
-        "height": 298,
-        "bytes": 8974
+        "height": 225,
+        "bytes": 15596
       },
       "thumbnail": {
-        "src": "/images/review/2024/thumbnail/cover-e368dcea9363a12f.webp",
+        "src": "/images/review/2024/thumbnail/cover-dd57cd1160ba4d79.webp",
         "width": 800,
-        "height": 596,
-        "bytes": 20360
+        "height": 450,
+        "bytes": 37398
       }
     }
   },
