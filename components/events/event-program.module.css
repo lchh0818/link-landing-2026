@@ -271,7 +271,7 @@
 
 .communityBlock[data-home-reveal] {
   color: var(--color-text-primary);
-  font-family: "Link Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
 }
 
 .communityBlock[data-home-reveal] .communityHeading { gap: 24px; }
@@ -302,7 +302,7 @@
 
 :global([data-event-v2]) .eventDetails {
   gap: clamp(42px, 4vw, 60px);
-  font-family: "Link Event Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
 }
 
 :global([data-event-v2]) .block {

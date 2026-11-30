@@ -1,18 +1,4 @@
 @font-face {
-  font-family: "Link Event Inter";
-  src: url("/fonts/home-inter.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Link Event Noto";
-  src: url("/fonts/home-noto.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Link Event Roboto";
   src: url("/fonts/about-roboto.woff2") format("woff2");
   font-weight: 700;
@@ -199,7 +185,6 @@
 }
 
 :global(body):has([data-event-v2]) {
-  --brand-shell-font: "Link Event Inter", "Link Event Noto";
   row-gap: 0;
   background: var(--color-background);
 }
@@ -207,7 +192,7 @@
 .page[data-event-v2] {
   gap: 0;
   color: var(--color-text-primary);
-  font-family: var(--brand-shell-font), "SUIT Web", var(--font);
+  font-family: var(--font-ui);
 }
 
 .page[data-event-v2] .hero {
@@ -239,7 +224,7 @@
 }
 
 .page[data-event-v2] .heroPanel h1 {
-  font: 700 clamp(31px, 3.2vw, 56px)/1.2 "Link Event Roboto", var(--brand-shell-font), var(--font);
+  font: 700 clamp(31px, 3.2vw, 56px)/1.2 "Link Event Roboto", var(--font-ui);
   letter-spacing: normal;
 }
 

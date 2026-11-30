@@ -5,7 +5,7 @@
   margin-inline: auto;
   padding-block: clamp(52px, 8vw, 96px);
   color: var(--color-text-primary);
-  font-family: "Link Inter", "Link Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -47,7 +47,7 @@
 .upcoming .copy { gap: 16px; }
 
 .copy h2 {
-  font-family: "Link Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
   font-size: clamp(24px, 3vw, 30px);
   font-weight: 700;
   line-height: 1.35;

@@ -24,10 +24,10 @@
 
 .page {
   --about-neutral: #2a2a2a;
-  --about-heading-font: "Link Roboto", "Link Noto", "SUIT Web", var(--font);
+  --about-heading-font: "Link Roboto", var(--font-ui);
   color: var(--color-text-primary);
   background: var(--color-background);
-  font-family: "Link Inter", "Link Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
   word-break: keep-all;
   overflow-wrap: anywhere;
   text-align: center;
@@ -59,7 +59,7 @@
 
 .lead {
   margin-top: clamp(14px, 1.063vw, 20.4px);
-  font-family: "Link Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
   font-size: clamp(25px, 3.8vw, 46px);
   font-weight: 700;
   line-height: 1.3522;
@@ -74,7 +74,7 @@
   padding: 8px 16px;
   background: var(--color-primary);
   color: var(--color-text-primary);
-  font: 400 16px/1.4 "Link Noto", "SUIT Web", var(--font);
+  font: 400 16px/1.4 var(--font-ui);
 }
 
 .cta:is(:hover, :focus-visible) {
@@ -128,7 +128,7 @@
   min-height: clamp(375px, 26.355vw, 506px);
   padding: clamp(38px, 3.7vw, 71px) clamp(18px, 3.9vw, 75px) 38px;
   background: var(--color-surface);
-  font-family: "Link Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
 }
 
 .value:nth-child(even) { background: var(--color-primary); }

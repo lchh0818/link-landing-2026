@@ -10,13 +10,14 @@ import styles from './contact.module.css';
 export const metadata = { title: 'Contact' };
 
 export default async function ContactPage() {
-  const [event, previous] = await Promise.all([
+  const [event, archives] = await Promise.all([
     eventRepository.getMainEvent(),
-    eventRepository.getArchivedEvent(String(contactCommunityYear)),
+    eventRepository.listArchivedEvents(),
   ]);
   const { year, sponsors } = event;
   const hasClubs = memberClubYears[year]?.clubs.some(club => club.isActive);
   const hasSponsors = Boolean(sponsors?.event.length || sponsors?.venue.length);
+  const previous = archives.find(entry => entry.year < year && (entry.sponsors?.event.length || entry.sponsors?.venue.length));
 
   return (
     <div className={styles.page} data-contact-v2>

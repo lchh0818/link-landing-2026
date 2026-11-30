@@ -75,7 +75,7 @@
   background: var(--color-background);
   border-bottom: 0;
   color: var(--color-text-primary);
-  font-family: var(--brand-shell-font, "Link Inter"), "SUIT Web", var(--font);
+  font-family: var(--font-ui);
 }
 
 :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .headerBar .header {
@@ -139,8 +139,6 @@
 @media (max-width: 767px) {
   :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .headerBar .header { min-height: 64px; }
   :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .nav { background: var(--color-background); border-color: var(--color-surface); }
-  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .menuToggle { border-color: var(--color-surface); }
-  :global(body:has([data-motion-hero], [data-about-v2], [data-event-v2], [data-review-v2], [data-contact-v2])) .menuToggle:is(:hover, :focus-visible) { border-color: var(--color-primary); }
 }
 
 .footer {
@@ -203,8 +201,7 @@
     padding: 0;
     background: transparent;
     color: var(--dark-text);
-    border: 1px solid #343145;
-    border-radius: 6px;
+    border: 0;
   }
 
   .nav {

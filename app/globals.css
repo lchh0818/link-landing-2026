@@ -62,6 +62,7 @@
   --hero-height: 425px;
   --carousel-width: 816px;
   --font-fallback: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+  --font-ui: "SUIT Web", var(--font-fallback);
   --font: SUIT, var(--font-fallback);
   --font-home: SUIT, Inter, var(--font-fallback);
   

@@ -1,19 +1,4 @@
-@font-face {
-  font-family: "Review Inter";
-  src: url("/fonts/home-inter.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Review Noto";
-  src: url("/fonts/home-noto.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 :global(body):has([data-review-v2]) {
-  --brand-shell-font: "Review Inter", "Review Noto";
   gap: 0;
   background: var(--color-background);
 }
@@ -27,7 +12,7 @@
   margin-inline: auto;
   padding-bottom: clamp(64px, 8vw, 156px);
   color: var(--color-text-primary);
-  font-family: var(--brand-shell-font), "SUIT Web", var(--font);
+  font-family: var(--font-ui);
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
@@ -37,7 +22,7 @@
 .intro { display: grid; justify-items: start; gap: 16px; }
 .index .intro { gap: 14px; }
 .intro h1 {
-  font-family: "Review Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
   font-size: clamp(28px, 3.6vw, 40px);
   line-height: 1.25;
   font-weight: 700;

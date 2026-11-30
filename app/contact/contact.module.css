@@ -1,19 +1,4 @@
-﻿@font-face {
-  font-family: "Contact Inter";
-  src: url("/fonts/home-inter.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Contact Noto";
-  src: url("/fonts/home-noto.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 :global(body):has([data-contact-v2]) {
-  --brand-shell-font: "Contact Inter", "Contact Noto";
   gap: 0;
   background: var(--color-background);
 }
@@ -26,7 +11,7 @@
   gap: clamp(56px, 8vw, 96px);
   padding-block: clamp(40px, 4.167vw, 80px) clamp(56px, 5vw, 96px);
   color: var(--color-text-primary);
-  font-family: "Contact Noto", "SUIT Web", var(--font);
+  font-family: var(--font-ui);
   overflow-wrap: anywhere;
   word-break: keep-all;
 }
@@ -65,7 +50,7 @@
 .channelIcon[data-icon='instagram'] { --channel-icon: url('/assets/instagram.svg'); }
 .channel:hover .channelIcon, .channel:focus-within .channelIcon { color: var(--color-text-primary); }
 .channelText { display: grid; gap: 5px; min-width: 0; justify-items: start; }
-.channelText h3 { font: 700 17px/1.25 "Contact Inter", var(--font); }
+.channelText h3 { font: 700 17px/1.25 var(--font-ui); }
 .channelText :is(p, a) { max-width: 100%; color: var(--color-text-secondary); font-size: 15px; overflow-wrap: anywhere; }
 .channelText a:hover, .channelText a:focus-visible { color: var(--color-text-primary); text-decoration: underline; }
 .channelText a:focus-visible { outline-color: var(--dark-accent); }
