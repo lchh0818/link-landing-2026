@@ -27,7 +27,7 @@ export function MainEventSection({ event, design, archivedCommunity }: {
       <MemberClubs year={clubYear} logoCards={Boolean(design)} />
       {design ? (
         <SponsorSection
-          year={hasSponsors ? event.year : archivedCommunity?.year ?? event.year}
+          year={event.year}
           sponsors={hasSponsors ? sponsors : archivedSponsors}
           variant="event"
         />

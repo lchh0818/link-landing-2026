@@ -1,7 +1,6 @@
 import { TransitionLink } from '@/components/layout/transition-link';
 import { RouteReady } from '@/components/layout/route-ready';
 import { SponsorSection } from '@/components/events/SponsorSection';
-import { contactCommunityYear } from '@/lib/member-clubs';
 import { ReviewCard } from '@/components/review/ReviewCard';
 import { Hero } from '@/components/home/Hero';
 import { ImmersiveHome } from '@/components/home/immersive-home';
@@ -15,11 +14,13 @@ const archivePreviews: Readonly<Record<number, string>> = {
 };
 
 export default async function HomePage() {
-  const [mainEvent, reviews, communityEvent] = await Promise.all([
+  const [mainEvent, reviews, archives] = await Promise.all([
     eventRepository.getMainEvent(),
     listReviews(),
-    eventRepository.getArchivedEvent(String(contactCommunityYear)),
+    eventRepository.listArchivedEvents(),
   ]);
+  const sponsors = mainEvent.sponsors;
+  const archivedSponsors = archives.find(entry => entry.year < mainEvent.year && (entry.sponsors?.event.length || entry.sponsors?.venue.length))?.sponsors;
 
   return (
     <ImmersiveHome hero={<Hero />}>
@@ -57,7 +58,7 @@ export default async function HomePage() {
           <TransitionLink className={styles.textLink} href="/review">View all reviews <span aria-hidden="true">↗</span></TransitionLink>
         </section>
 
-        <SponsorSection year={contactCommunityYear} sponsors={communityEvent?.sponsors} homeReveal />
+        <SponsorSection year={mainEvent.year} sponsors={sponsors?.event.length || sponsors?.venue.length ? sponsors : archivedSponsors} homeReveal />
 
         <section className={styles.copy} aria-labelledby="contact-title" data-home-reveal>
           <p className="sr-only">CONTACT</p>

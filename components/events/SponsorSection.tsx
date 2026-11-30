@@ -19,7 +19,7 @@ export function SponsorSection({ year, sponsors, homeReveal, variant }: {
           <>
             <p className={homeReveal || variant === 'contact' || variant === 'event' ? 'sr-only' : styles.communityEyebrow} lang="en">SPONSORS</p>
             <h2 id="sponsors-title" data-home-title={homeReveal ? "" : undefined}>함께하는 후원사</h2>
-            <p className={styles.sponsorDescription}>{year} Link Demo Day{variant === 'contact' ? ' 후원 안내' : '와 함께한 후원사'}</p>
+            <p className={styles.sponsorDescription}>{year} Link Demo Day 후원 안내</p>
           </>
         )}
       </header>
