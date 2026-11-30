@@ -155,7 +155,7 @@ const archivedEvents: readonly EventRecord[] = [
     year: 2025,
     title: 'Link Demo Day 2025',
     type: 'demo-day',
-    description: '학생 창업가들의 아이디어가 현실이 되는 무대',
+    description: '2025, FRONT1',
     // Logo height and offsets are in pixels; width follows the original aspect ratio.
     sponsors: {
       event: [
@@ -207,13 +207,13 @@ const archivedEvents: readonly EventRecord[] = [
     year: 2024,
     title: 'Link Demo Day 2024',
     type: 'demo-day',
-    description: '다양한 학교와 동아리가 함께 만든 데모데이',
+    description: '2024, FRONT1',
   },
   {
     year: 2023,
     title: 'Link Demo Day 2023',
     type: 'demo-day',
-    description: 'Link Demo Day 2023의 현장을 사진으로 만나보세요.',
+    description: '2023, FRONT1',
   },
 ];
 
