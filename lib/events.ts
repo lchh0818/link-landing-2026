@@ -152,7 +152,7 @@ const event2026: EventRecord = {
 
 const archivedEvents: readonly EventRecord[] = [
   {
-    year: 2025,
+    year: 2026,
     title: 'Link Demo Day 2025',
     type: 'demo-day',
     description: '2025, FRONT1',
