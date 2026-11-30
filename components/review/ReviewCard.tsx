@@ -4,7 +4,7 @@ import { versionEventImage } from '@/lib/event-image';
 import type { ReviewRecord } from '@/lib/reviews';
 import styles from './review-card.module.css';
 
-const sizes = '(max-width: 767px) calc(100vw - 42px), (max-width: 1199px) min(530px, calc((100vw - 96px) / 2)), 338px';
+const sizes = '(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) calc((100vw - 92px) / 2), 340px';
 
 export async function ReviewCard({ review, previewImage, headingLevel: Heading = 'h2' }: {
   review: ReviewRecord;
