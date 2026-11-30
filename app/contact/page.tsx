@@ -34,7 +34,7 @@ export default async function ContactPage() {
         <ContactChannels />
       </section>
       <MemberClubs year={hasClubs ? year : contactCommunityYear} referenceForYear={hasClubs ? undefined : year} logoCards />
-      <SponsorSection year={year} sponsors={hasSponsors ? sponsors : previous?.sponsors} priorYearReference={!hasSponsors} variant="contact" />
+      <SponsorSection year={year} sponsors={hasSponsors ? sponsors : previous?.sponsors} variant="contact" />
     </div>
   );
 }
