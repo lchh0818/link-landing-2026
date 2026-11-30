@@ -5,6 +5,7 @@ import { EventSchedule } from './EventSchedule';
 import { EventSponsors } from './EventSponsors';
 import { MemberClubs } from './MemberClubs';
 import { SpeakerSection } from './SpeakerSection';
+import { SponsorSection } from './SponsorSection';
 import styles from './event-program.module.css';
 
 export function MainEventSection({ event, design, archivedCommunity }: {
@@ -24,14 +25,13 @@ export function MainEventSection({ event, design, archivedCommunity }: {
       {!!schedule?.length && <EventSchedule sessions={schedule} />}
       <SpeakerSection sessions={schedule} design={design} />
       <MemberClubs year={clubYear} logoCards={Boolean(design)} />
-      {hasSponsors ? <EventSponsors sponsors={sponsors} headingLevel="h2" logoCards={Boolean(design)} /> : (
-        archivedCommunity && archivedSponsors && (archivedSponsors.event.length > 0 || archivedSponsors.venue.length > 0) && (
-          <section aria-labelledby="archived-sponsors-title" className={styles.archiveSponsors}>
-            <h2 id="archived-sponsors-title">{archivedCommunity.year}년 후원사</h2>
-            <EventSponsors sponsors={archivedSponsors} headingLevel="h3" logoCards />
-          </section>
-        )
-      )}
+      {design ? (
+        <SponsorSection
+          year={hasSponsors ? event.year : archivedCommunity?.year ?? event.year}
+          sponsors={hasSponsors ? sponsors : archivedSponsors}
+          variant="event"
+        />
+      ) : hasSponsors && <EventSponsors sponsors={sponsors} headingLevel="h2" />}
     </section>
   );
 }

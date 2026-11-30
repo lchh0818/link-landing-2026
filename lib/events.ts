@@ -84,18 +84,46 @@ const event2026: EventRecord = {
     {
       start: '14:30', end: '14:40', title: '특별 초청 청소년 연사',
       description: '우수한 성과와 경험을 쌓은 청소년을 초청하여 그 과정과 인사이트를 공유하는 세션',
-      speakers: [{ name: '미정' }],
+      speakers: [
+        {
+          name: '명준현',
+          affiliation: '소속 및 직책',
+          topic: '발표 주제',
+          description: '연사 또는 발표 소개 문구',
+          image: '/images/speakers/speaker-name.webp',
+        },
+      ],
     },
     {
       start: '14:40', end: '15:30', title: 'CEO 특별 연사 강연 (2명), Q&A 5분',
       description: '현직 종사자의 창업 경험과 ESG 경영 연사',
-      speakers: [{ name: '미정' }],
+      speakers: [
+   {
+    name: '나성수',
+    affiliation: 'TEAM 42 대표',
+    topic: '대학생 창업자의 고군분투기',
+    image: '/images/speakers/나성수.webp',
+  },
+  {
+    name: '설은서',
+    affiliation: '現 넥스트젠코퍼레이션 대표 / 前 프라이머 벤처 파트너',
+    topic: 'God is in the Details.',
+    image: '/images/speakers/설은서.webp',
+  },
+],
     },
     { start: '15:30', end: '15:35', title: '조정시간 5분' },
     {
       start: '15:35', end: '16:00', title: '졸업생 연사 세션 (1명), Q&A 5분',
       description: '졸업생 선배 창업가의 개인 경험 공유',
-      speakers: [{ name: '미정' }],
+      speakers: [
+  {
+    name: '서승표',
+    affiliation: '주식회사 호랑에듀 Product Engineer',
+    topic: 'AI 쓰면 실력 안 는다고요?',
+    image: '/images/speakers/서승표.webp',
+  },
+],
     },
     {
       start: '16:00', end: '16:10', title: '랜덤번호 추첨 및 경품 이벤트 (럭키드로우)',
@@ -135,7 +163,7 @@ const archivedEvents: readonly EventRecord[] = [
         // { name: '오송스튜디오', logo: '/sponsors/osongstudio.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
         { name: '한빛미디어', logo: '/sponsors/hanbit.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
         // { name: 'Candid', logo: '/sponsors/candid.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
-        { name: '익스팬드엑스', logo: '/sponsors/expandx.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
+        { name: '익스팬드엑스', logo: '/sponsors/expandx_2.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },
       ],
       venue: [
         { name: '디캠프', logo: '/sponsors/dcamp.png', height: 68, scale: 1, offsetX: 0, offsetY: 0 },

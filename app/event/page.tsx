@@ -4,16 +4,16 @@ import { MainEventSection } from '@/components/events/MainEventSection';
 import { PastEventHighlights } from '@/components/events/PastEventHighlights';
 import { RouteReady } from '@/components/layout/route-ready';
 import { eventRepository } from '@/lib/events';
-import { contactCommunityYear } from '@/lib/member-clubs';
 import styles from '@/components/events/event-page.module.css';
 
 export const metadata = { title: 'Event', alternates: { canonical: '/event' } };
 
 export default async function EventPage() {
-  const [event, archivedCommunity] = await Promise.all([
+  const [event, archives] = await Promise.all([
     eventRepository.getMainEvent(),
-    eventRepository.getArchivedEvent(String(contactCommunityYear)),
+    eventRepository.listArchivedEvents(),
   ]);
+  const archivedCommunity = archives.find(({ sponsors }) => sponsors?.event.length || sponsors?.venue.length);
 
   return (
     <EventMotion design="v2">

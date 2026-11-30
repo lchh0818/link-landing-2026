@@ -6,7 +6,7 @@ export function SponsorSection({ year, sponsors, homeReveal, variant, priorYearR
   year: number;
   sponsors?: EventSponsorsData;
   homeReveal?: boolean;
-  variant?: 'about' | 'contact';
+  variant?: 'about' | 'contact' | 'event';
   priorYearReference?: boolean;
 }) {
   if (!sponsors || (!sponsors.event.length && !sponsors.venue.length)) return null;
@@ -18,7 +18,7 @@ export function SponsorSection({ year, sponsors, homeReveal, variant, priorYearR
           <h2 id="sponsors-title" lang="en">Link Partners</h2>
         ) : (
           <>
-            <p className={homeReveal || variant === 'contact' ? 'sr-only' : styles.communityEyebrow} lang="en">SPONSORS</p>
+            <p className={homeReveal || variant === 'contact' || variant === 'event' ? 'sr-only' : styles.communityEyebrow} lang="en">SPONSORS</p>
             <h2 id="sponsors-title" data-home-title={homeReveal ? "" : undefined}>함께하는 후원사</h2>
             <p className={styles.sponsorDescription}>{year} Link Demo Day{priorYearReference ? ' 후원 안내 · 전년도 후원사' : '와 함께한 후원사'}</p>
           </>

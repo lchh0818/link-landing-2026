@@ -187,7 +187,7 @@ export function HeroVideo() {
   const [introEnded, setIntroEnded] = useState(false);
   const [handoverComplete, setHandoverComplete] = useState(false);
   const [pausedByUser, setPausedByUser] = useState(false);
-  const [controlsVisible, setControlsVisible] = useState(true);
+  const [controlsVisible, setControlsVisible] = useState(false);
   const [activity, setActivity] = useState(0);
   const { status: introStatus, retry: retryIntro } = usePlayback(intro, !reduced && !introEnded, pausedByUser);
   const { status: ambientStatus, retry: retryAmbient } = usePlayback(ambient, !reduced && introEnded, pausedByUser);
@@ -218,9 +218,9 @@ export function HeroVideo() {
 
   useEffect(() => {
     const hero = stack.current?.closest('[data-motion-hero]');
-    if (!hero) return;
-    function onTouch(event: Event) {
-      if (!matchMedia(mobileViewport).matches || !(event.target instanceof Element)) return;
+    if (!(hero instanceof HTMLElement)) return;
+    function onTouch(event: PointerEvent) {
+      if (event.pointerType !== 'touch' || !matchMedia(mobileViewport).matches || !(event.target instanceof Element)) return;
       if (!event.target.closest('a, button')) showControls();
     }
     hero.addEventListener('pointerdown', onTouch);
@@ -228,10 +228,10 @@ export function HeroVideo() {
   }, []);
 
   useEffect(() => {
-    if (reduced || !hasStarted || pausedByUser || blocked) return;
-    const timer = window.setTimeout(() => setControlsVisible(false), 2000);
+    if (reduced || !controlsVisible || pausedByUser || blocked) return;
+    const timer = window.setTimeout(() => setControlsVisible(false), 1000);
     return () => window.clearTimeout(timer);
-  }, [activity, blocked, hasStarted, pausedByUser, reduced]);
+  }, [activity, blocked, controlsVisible, pausedByUser, reduced]);
 
   const ambientVisible = !reduced && ambientStatus === 'playing';
   const introVisible = !reduced && introStatus !== 'failed' && introStatus !== 'blocked';
@@ -291,7 +291,6 @@ export function HeroVideo() {
           data-visible={controlsVisible || resume}
           data-mobile-only={mobileOnly || blocked}
           aria-label={resume ? '배경 영상 재생' : '배경 모션 일시 정지'}
-          onFocus={showControls}
           onClick={() => {
             showControls();
             if (blocked) (introEnded ? retryAmbient : retryIntro).current?.();

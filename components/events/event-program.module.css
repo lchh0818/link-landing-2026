@@ -312,8 +312,7 @@
 }
 
 :global([data-event-v2]) .heading,
-:global([data-event-v2]) .communityHeading h2,
-:global([data-event-v2]) .archiveSponsors h2 {
+:global([data-event-v2]) .communityHeading h2 {
   font-size: clamp(24px, 3vw, 30px);
   line-height: 1.35;
   font-weight: 700;
@@ -337,7 +336,7 @@
 :global([data-event-v2]) .session h3 { font-size: clamp(16px, 1.4vw, 18.7px); }
 :global([data-event-v2]) .session p { font-size: 14px; }
 
-:global([data-event-v2]) .archiveSponsors { display: grid; gap: 12px; }
+.communityBlock[data-sponsor-section='event'] { background: var(--color-background); }
 :global([data-event-v2]) .communityBlock,
 :global([data-event-v2]) .logoPanel h2,
 :global([data-event-v2]) .logoPanel h3 { color: var(--color-text-primary); }
@@ -346,7 +345,8 @@
 :global([data-event-v2]) .sponsorLogoCard.clubTile { --logo-padding: 24px; }
 
 :global([data-contact-v2]) .communityBlock { font-family: inherit; color: var(--color-text-primary); }
-:global([data-contact-v2]) .communityHeading { gap: 16px; }
+:global([data-contact-v2]) .communityHeading,
+.communityBlock[data-sponsor-section='event'] .communityHeading { gap: 16px; }
 :global([data-contact-v2]) .communityHeading h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.35; }
 :global([data-contact-v2]) .communityHeading p { color: var(--color-text-secondary); }
 :global([data-contact-v2]) .communityHeading .communityEyebrow {
