@@ -192,6 +192,7 @@ export function GroupPhotoCarousel({ photos, variant }: {
                   className={styles.photo}
                   style={{ objectPosition: photo.objectPosition }}
                   loading="eager"
+                  fetchPriority={index === 0 && !duplicate ? 'high' : undefined}
                   draggable={false}
                   onError={() => setFailedImages((current) => new Set(current).add(photo.src))}
                 />
