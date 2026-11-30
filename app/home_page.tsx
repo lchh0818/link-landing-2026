@@ -36,7 +36,7 @@ export default async function HomePage() {
             <p className="sr-only">UPCOMING EVENT</p>
             <h2 id="upcoming-title" data-home-title>{mainEvent.title}</h2>
             <p>청소년 창업가들의 아이디어와 도전이 만나는 무대. 행사에 대한 자세한 정보는 Event에서 확인하세요.</p>
-            <TransitionLink className={styles.primary} href="/event">Event <span aria-hidden="true">↗</span></TransitionLink>
+            <TransitionLink className={styles.primary} href="/event">Event</TransitionLink>
           </div>
         </section>
 

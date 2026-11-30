@@ -7,7 +7,7 @@ import { TransitionLink } from '@/components/layout/transition-link';
 import { eventRepository } from '@/lib/events';
 import { contactCommunityYear } from '@/lib/member-clubs';
 import { DEMO_DAY_REGISTRATION_URL } from '@/lib/site';
-import { introductionSections } from './about-v1';
+import { introductionSections } from './introduction-content';
 import styles from '@/components/about/about-v2.module.css';
 
 export const metadata = { title: 'About' };

@@ -87,10 +87,9 @@ const event2026: EventRecord = {
       speakers: [
         {
           name: '명준현',
-          affiliation: '소속 및 직책',
-          topic: '발표 주제',
-          description: '연사 또는 발표 소개 문구',
-          image: '/images/speakers/speaker-name.webp',
+          affiliation: '한국디지털미디어고등학교 JUST',
+          topic: 'AI를 이기는 괴물 특성화고생이 되는 법',
+          image: '/images/speakers/명준현.webp',
         },
       ],
     },
